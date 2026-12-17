@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 11 Mathematics: Interactive Learning Portal</title>
+<style>
+:root{--blue:#1d4ed8;--blue2:#1e3a8a;--purple:#7c3aed;--orange:#f97316;--green:#16a34a;--bg:#f5f7ff;--card:#ffffff;--text:#0f172a;--muted:#475569;--line:#dbe3f5;--ok:#15803d;--bad:#b91c1c;--radius:14px}
+[data-theme=dark]{--bg:#0b1020;--card:#141c33;--text:#e8edff;--muted:#a5b4d6;--line:#26335a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+header.top{background:linear-gradient(90deg,var(--blue2),var(--blue) 55%,var(--purple));color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+header.top h1{font-size:1.1rem;margin:0;flex:1 1 260px}
+header.top .btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 56px)}
+nav.side{border-right:1px solid var(--line);padding:12px;overflow:auto;max-height:calc(100vh - 56px);position:sticky;top:56px;background:var(--card)}
+nav.side h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 6px 6px}
+nav.side button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:7px 10px;border-radius:9px;cursor:pointer;font-size:.92rem}
+nav.side button:hover,nav.side button.on{background:rgba(29,78,216,.12);color:var(--blue)}
+[data-theme=dark] nav.side button:hover,[data-theme=dark] nav.side button.on{color:#93c5fd}
+main{padding:18px clamp(12px,2.5vw,32px);min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:12px 0;box-shadow:0 2px 10px rgba(30,58,138,.05)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tile{border-radius:var(--radius);padding:16px;color:#fff;cursor:pointer;border:0;text-align:left;min-height:110px}
+.t-blue{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}.t-purple{background:linear-gradient(135deg,#7c3aed,#a855f7)}.t-orange{background:linear-gradient(135deg,#ea580c,#fb923c)}.t-green{background:linear-gradient(135deg,#15803d,#22c55e)}
+.tile b{font-size:1.05rem;display:block;margin-bottom:4px}.tile span{font-size:.88rem;opacity:.95}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--orange));width:0}
+.btn{border:0;border-radius:10px;padding:8px 14px;background:var(--blue);color:#fff;cursor:pointer;font-weight:600;font-size:.9rem;margin:3px 4px 3px 0}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn.warn{background:var(--orange)}.btn.good{background:var(--green)}.btn.purple{background:var(--purple)}
+[data-theme=dark] .btn.ghost{color:#93c5fd;border-color:#93c5fd}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px;color:#fff}
+.p-v1{background:var(--blue)}.p-v2{background:var(--purple)}.p-m5{background:var(--orange)}.p-m23{background:var(--green)}.p-new{background:#0f766e}
+.qtext{font-size:1.02rem}
+.steps{border-left:4px solid var(--green);padding:4px 0 4px 14px;margin:8px 0;overflow-x:auto}
+.steps .s{padding:4px 0}
+.hint{background:rgba(249,115,22,.1);border-left:4px solid var(--orange);padding:8px 12px;border-radius:8px;margin:8px 0}
+.mistake{background:rgba(185,28,28,.07);border-left:4px solid var(--bad);padding:8px 12px;border-radius:8px;margin:8px 0}
+.flag{background:rgba(124,58,237,.08);border-left:4px solid var(--purple);padding:10px 12px;border-radius:8px;margin:8px 0}
+.flag b{color:var(--purple)}
+.answer{background:rgba(22,163,74,.1);border-radius:10px;padding:10px 12px;margin-top:8px;font-weight:600}
+.formula{background:linear-gradient(90deg,rgba(29,78,216,.08),rgba(124,58,237,.08));border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table.tbl{border-collapse:collapse;width:100%;font-size:.92rem}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.tbl th{background:rgba(29,78,216,.08)}
+.badge{font-size:.8rem;color:var(--muted)}
+.mcq label{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.mcq label:hover{border-color:var(--blue)}
+.mcq .right{background:rgba(22,163,74,.15);border-color:var(--ok)}
+.mcq .wrong{background:rgba(185,28,28,.12);border-color:var(--bad)}
+svg.plot{width:100%;max-width:520px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#wb{width:100%;max-width:900px;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair}
+.exam-top{position:sticky;top:56px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;z-index:5}
+.timer{font-weight:800;color:var(--orange);font-size:1.1rem}
+.hidden{display:none!important}
+.kbd{font-family:Consolas,monospace;background:var(--line);padding:1px 6px;border-radius:6px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:860px){.layout{grid-template-columns:1fr}nav.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}}
+@media print{header.top,nav.side,.noprint,.toolbar{display:none!important}.layout{display:block}main{padding:0}.card{box-shadow:none;break-inside:avoid;border-color:#999}body{background:#fff;color:#000}}
+
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:10px;z-index:99;max-width:90vw}
+.banner{text-align:center;background:#fff;padding:10px 12px 0}
+.banner img{max-width:min(640px,100%);height:auto;display:block;margin:0 auto}
+.banner .subj{color:#1e4e8c;font-weight:700;font-size:clamp(15px,2.4vw,22px);margin-top:4px}
+.banner .prep{color:#c81e1e;font-weight:700;font-size:14px;padding-bottom:10px;border-bottom:5px solid #1d5fa8;margin:4px auto 0;max-width:640px}
+footer.foot{color:var(--muted);font-size:.8rem;padding:14px 18px;border-top:1px solid var(--line)}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], processEscapes: true },
+  options: { enableMenu: false },
+  startup: { typeset: false }
+};
+</script>
+<!-- MathJax needs internet access from this CDN. For offline use, host tex-mml-chtml.js locally and change this src. -->
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="banner"><img alt="Chinmaya Vidyalaya P.A.C.R.Mat.Hr.Sec.School, Rajapalayam" src="data:image/webp;base64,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"><div class="subj">Grade 11 Mathematics &middot; Samacheer Kalvi &middot; Interactive Learning Portal</div><div class="prep">Prepared by : M.Vinodhkumar</div></div>
+<header class="top">
+  <button class="btn" id="themeBtn" title="Toggle dark or light mode">Dark / light</button>
+  <button class="btn" id="printBtn" title="Print this page">Print</button>
+</header>
+<div class="layout">
+  <nav class="side" id="nav" aria-label="Topics and tools"></nav>
+  <main id="main"></main>
+</div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<footer class="foot"><div><b>Prepared by M. Vinodhkumar</b>, Chinmaya Vidyalaya P.A.C.R. Mat.Hr.Sec.School, Rajapalayam</div></footer>
+<script>
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"1-5-01",vol:1,marks:5,topic:"fn",
+q:String.raw`Let \(f(x)=\begin{cases}-x+4 & -\infty<x\le -3\\ x+4 & -3<x<-2\\ x^2-x & -2\le x<1\\ x-x^2 & 1\le x<7\\ 0 & \text{otherwise}\end{cases}\). Write the values of \(f\) at \(-4,\ 1,\ -2,\ 7,\ 0\).`,
+steps:[String.raw`@Locate each input in its interval.`,
+String.raw`f(-4):\ -4\le -3 \Rightarrow f(x)=-x+4 \Rightarrow f(-4)=4+4=8`,
+String.raw`f(1):\ 1\le x<7 \Rightarrow f(x)=x-x^2 \Rightarrow f(1)=1-1=0`,
+String.raw`f(-2):\ -2\le x<1 \Rightarrow f(x)=x^2-x \Rightarrow f(-2)=4+2=6`,
+String.raw`f(7):\ x\ge 7 \Rightarrow \text{otherwise} \Rightarrow f(7)=0`,
+String.raw`f(0):\ -2\le 0<1 \Rightarrow f(x)=x^2-x \Rightarrow f(0)=0`],
+ans:String.raw`\(f(-4)=8,\quad f(1)=0,\quad f(-2)=6,\quad f(7)=0,\quad f(0)=0\)`,
+hint:"Find which interval the input lies in before you substitute.",
+mistake:"Using the wrong piece: f(0) lies in [-2,1), so use x^2 - x (the printed working writes x - x^2 there, but the value 0 is the same).",
+flag:null},
+
+{id:"1-5-02",vol:1,marks:5,topic:"sets",
+q:String.raw`If \(A\) and \(B\) are two sets such that \(n(B-A)=2\,n(A-B)=4\,n(A\cap B)\) and \(n(A\cup B)=14\), find \(n[P(A)]\).`,
+steps:[String.raw`@Let n(A∩B)=k. Then n(A−B)=2k and n(B−A)=4k.`,
+String.raw`n(A\cup B)=n(A-B)+n(B-A)+n(A\cap B)=2k+4k+k=7k`,
+String.raw`7k=14 \Rightarrow k=2`,
+String.raw`n(A)=n(A-B)+n(A\cap B)=4+2=6`,
+String.raw`n[P(A)]=2^{n(A)}=2^6=64`],
+ans:String.raw`\(n[P(A)]=64\)`,
+hint:"Name the unknown block k and write every region in terms of k.",
+mistake:"Forgetting that n(A) counts both A−B and A∩B, not just A−B.",
+flag:null},
+
+{id:"1-5-03",vol:1,marks:5,topic:"venn",
+q:String.raw`In a survey of 5000 persons: 45% know Language A, 25% know B, 10% know C, 5% know A and B, 4% know B and C, 4% know A and C, and 3% know all three. Find the number of persons who know only Language A.`,
+steps:[String.raw`@Start from the innermost region (all three) and work outwards.`,
+String.raw`\text{A and B only}=5-3=2\%,\qquad \text{A and C only}=4-3=1\%`,
+String.raw`\text{Only A}=45-2-1-3=39\%`,
+String.raw`\text{Number}=5000\times\frac{39}{100}=1950`],
+ans:String.raw`\(1950\) persons know only Language A.`,
+hint:"Subtract the overlaps from the total for A, working from the centre of the Venn diagram.",
+mistake:"Subtracting the 5% and 4% directly from 45% without first removing the 3% counted in both.",
+flag:null},
+
+{id:"1-5-04",vol:1,marks:5,topic:"rel",
+q:String.raw`In the set \(\mathbb{Z}\) of integers, define \(mRn\) if \(m-n\) is a multiple of 12. Prove that \(R\) is an equivalence relation.`,
+steps:[String.raw`@Reflexive: m-m=0=12\cdot 0, so mRm.`,
+String.raw`@Symmetric: m-n=12k \Rightarrow n-m=12(-k), so nRm.`,
+String.raw`@Transitive: m-n=12k,\ n-p=12l \Rightarrow m-p=12(k+l), so mRp.`,
+String.raw`@Reflexive, symmetric and transitive, so R is an equivalence relation.`],
+ans:String.raw`\(R\) is reflexive, symmetric and transitive, hence an equivalence relation.`,
+hint:"Write each property in symbols: m-m, then -k, then k+l.",
+mistake:"Checking symmetry by swapping m and n but forgetting the sign change: n-m=-(m-n).",
+flag:null},
+
+{id:"1-5-05",vol:1,marks:5,topic:"rel",
+q:String.raw`In the set \(\mathbb{Z}\) of integers, define \(mRn\) if \(m-n\) is divisible by 7. Prove that \(R\) is an equivalence relation.`,
+steps:[String.raw`@Reflexive: m-m=0=7\cdot 0 \Rightarrow mRm.`,
+String.raw`@Symmetric: m-n=7k \Rightarrow n-m=7(-k) \Rightarrow nRm.`,
+String.raw`@Transitive: m-n=7k,\ n-p=7l \Rightarrow m-p=7(k+l) \Rightarrow mRp.`,
+String.raw`\therefore R\text{ is an equivalence relation.}`],
+ans:String.raw`\(R\) is an equivalence relation.`,
+hint:"Same pattern as the mod-12 question: use m-n=7k.",
+mistake:"Writing m-n=12k by copying the previous question.",
+flag:null},
+
+{id:"1-5-06",vol:1,marks:5,topic:"rel",
+q:String.raw`On \(N=\{1,2,3,\dots\}\), \(aRb\) if \(a+b\le 6\). List all pairs of \(R\), and check whether \(R\) is (i) reflexive (ii) symmetric (iii) transitive (iv) an equivalence relation.`,
+steps:[String.raw`@List pairs (a,b) with a+b\le 6:`,
+String.raw`R=\{(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(2,2),(2,3),(2,4),(3,1),(3,2),(3,3),(4,1),(4,2),(5,1)\}`,
+String.raw`@(i)\ (4,4)\notin R \Rightarrow \text{not reflexive.}`,
+String.raw`@(ii)\ aRb\Rightarrow bRa \text{ always holds} \Rightarrow \text{symmetric.}`,
+String.raw`@(iii)\ (4,1),(1,4)\in R\text{ but }(4,4)\notin R \Rightarrow \text{not transitive.}`,
+String.raw`@(iv)\ \text{Not reflexive, not transitive, so not an equivalence relation.}`],
+ans:String.raw`\(R\) has 15 pairs. It is symmetric only. It is not reflexive, not transitive, and not an equivalence relation.`,
+hint:"Build the list row by row: for each a, b can go up to 6-a.",
+mistake:"Expecting (a,a) to be in R for every a. Here 2a\le 6 is needed, so (4,4), (5,5) fail.",
+flag:null},
+
+{id:"1-5-07",vol:1,marks:5,topic:"bij",
+q:String.raw`If \(f:\mathbb{R}\to\mathbb{R}\) is defined by \(f(x)=2x-3\), prove that \(f\) is a bijection and find its inverse.`,
+steps:[String.raw`y=f(x)=2x-3 \Rightarrow x=\frac{y+3}{2}=g(y)`,
+String.raw`(g\circ f)(x)=g(2x-3)=\frac{(2x-3)+3}{2}=x`,
+String.raw`(f\circ g)(y)=f\!\left(\frac{y+3}{2}\right)=2\cdot\frac{y+3}{2}-3=y`,
+String.raw`\therefore g\circ f=I_x,\ f\circ g=I_y \Rightarrow f\text{ is bijective and } f^{-1}(x)=\frac{x+3}{2}`],
+ans:String.raw`\(f^{-1}(x)=\dfrac{x+3}{2}\)`,
+hint:"Solve y = 2x - 3 for x, then check both composites give the identity.",
+mistake:"Stopping after finding the inverse without showing g∘f = I and f∘g = I, which is what proves bijectivity.",
+flag:null},
+
+{id:"1-5-08",vol:1,marks:5,topic:"bij",
+q:String.raw`If \(f:\mathbb{R}\to\mathbb{R}\) is defined by \(f(x)=3x-5\), prove that \(f\) is a bijection and find its inverse.`,
+steps:[String.raw`y=3x-5 \Rightarrow x=\frac{y+5}{3}=g(y)`,
+String.raw`(g\circ f)(x)=\frac{(3x-5)+5}{3}=x,\qquad (f\circ g)(y)=3\cdot\frac{y+5}{3}-5=y`,
+String.raw`\therefore f\text{ is bijective and } f^{-1}(x)=\frac{x+5}{3}`],
+ans:String.raw`\(f^{-1}(x)=\dfrac{x+5}{3}\)`,
+hint:"Same method as the 2x-3 question.",
+mistake:"Dividing by 3 inside the bracket incorrectly: (y+5)/3, not y/3+5.",
+flag:null},
+
+{id:"1-5-09",vol:1,marks:5,topic:"comp",
+q:String.raw`Let \(f,g:\mathbb{R}\to\mathbb{R}\) be \(f(x)=2x-|x|\) and \(g(x)=2x+|x|\). Find \(f\circ g\) and \(g\circ f\).`,
+steps:[String.raw`f(x)=\begin{cases}3x & x\le 0\\ x & x>0\end{cases},\qquad g(x)=\begin{cases}x & x\le 0\\ 3x & x>0\end{cases}`,
+String.raw`@f\circ g:\ x\le 0 \Rightarrow g(x)=x\le 0 \Rightarrow f(g(x))=3x.\ \ x>0 \Rightarrow g(x)=3x>0 \Rightarrow f(g(x))=3x.`,
+String.raw`\therefore (f\circ g)(x)=3x\ \text{for all } x`,
+String.raw`@g\circ f:\ x\le 0 \Rightarrow f(x)=3x\le 0 \Rightarrow g(f(x))=3x.\ \ x>0 \Rightarrow f(x)=x>0 \Rightarrow g(f(x))=3x.`,
+String.raw`\therefore (g\circ f)(x)=3x\ \text{for all } x`],
+ans:String.raw`\((f\circ g)(x)=3x\) and \((g\circ f)(x)=3x\) for all \(x\in\mathbb{R}\).`,
+hint:"Rewrite f and g as piecewise functions first, then substitute the inner function.",
+mistake:"Printed working gives only f∘g. The question also asks for g∘f, which is supplied here.",
+flag:{type:"incomplete",printed:String.raw`The printed solution gives only \((f\circ g)(x)=3x\).`,correct:String.raw`\((g\circ f)(x)=3x\) for all \(x\) (added here, derived from the same piecewise forms).`,why:String.raw`The question asks for both composites; the printed answer omits the second.`}},
+
+{id:"1-5-10",vol:1,marks:5,topic:"comp",
+q:String.raw`If \(f,g:\mathbb{R}\to\mathbb{R}\) are \(f(x)=|x|+x\) and \(g(x)=|x|-x\), find \(g\circ f\) and \(f\circ g\).`,
+steps:[String.raw`f(x)=\begin{cases}0 & x\le 0\\ 2x & x>0\end{cases},\qquad g(x)=\begin{cases}-2x & x\le 0\\ 0 & x>0\end{cases}`,
+String.raw`@g\circ f:\ f(x)\ge 0 \text{ always, and } g(t)=0 \text{ for } t\ge 0 \Rightarrow (g\circ f)(x)=0 \text{ for all } x.`,
+String.raw`@f\circ g:\ g(x)\ge 0 \text{ always, and } f(t)=2t \text{ for } t\ge 0 \Rightarrow (f\circ g)(x)=2g(x).`,
+String.raw`x\ge 0:\ g(x)=0 \Rightarrow (f\circ g)(x)=0.`,
+String.raw`x<0:\ g(x)=-2x>0 \Rightarrow (f\circ g)(x)=2(-2x)=-4x.`,
+String.raw`\therefore (f\circ g)(x)=\begin{cases}-4x & x<0\\ 0 & x\ge 0\end{cases}`],
+ans:String.raw`\((g\circ f)(x)=0\) for all \(x\). \((f\circ g)(x)=-4x\) for \(x<0\) and \(0\) for \(x\ge 0\).`,
+hint:"Check the sign of the inner function before choosing the piece of the outer function.",
+mistake:"Concluding f∘g = 0 everywhere because g(x) looks like 0 for x>0. For x<0, g(x)=-2x>0, so f is applied on its positive branch.",
+flag:{type:"printed-error",printed:String.raw`Printed answer: \((f\circ g)(x)=0\) for all \(x\).`,correct:String.raw`\((f\circ g)(x)=-4x\) for \(x<0\), and \(0\) for \(x\ge 0\). Check: at \(x=-1\), \(g(-1)=2\) and \(f(2)=4\), but the printed answer gives 0.`,why:String.raw`For x\le 0, the printed working uses the wrong piece of f: g(x)=-2x is positive when x<0.`}},
+
+{id:"1-5-11",vol:1,marks:5,topic:"graph",
+q:String.raw`Draw the graphs of (i) \(f(x)=x^2\), (ii) \(f(x)=x^2+1\), (iii) \(f(x)=(x+1)^2\).`,
+steps:[String.raw`@(i)\ y=x^2:\ \text{vertex }(0,0),\ \text{symmetric about the y-axis}.`,
+String.raw`@(ii)\ y=x^2+1:\ \text{the graph of }x^2\text{ shifted up by }1,\ \text{vertex }(0,1).`,
+String.raw`@(iii)\ y=(x+1)^2:\ \text{the graph of }x^2\text{ shifted left by }1,\ \text{vertex }(-1,0).`,
+String.raw`\text{Plot points: }x=-2,-1,0,1,2 \Rightarrow y=4,1,0,1,4\ \text{for }(i);\ \ y=1,\,0,\,1,\,2,\,5\ \text{for }(iii)`],
+ans:String.raw`Three parabolas with vertices \((0,0)\), \((0,1)\) and \((-1,0)\), all opening upwards.`,
+hint:"Plot a few points, then use the shift rule: x+a moves left by a, +a moves up by a.",
+mistake:"Shifting (x+1)^2 to the right. The inner +1 moves the graph left.",
+flag:null},
+
+{id:"1-5-12",vol:1,marks:5,topic:"transf",
+q:String.raw`From the graph of \(y=|x|\), draw (i) \(y=|x-1|+1\), (ii) \(y=|x+1|-1\), (iii) \(y=|x+2|-3\).`,
+steps:[String.raw`@Base graph: y=|x|, vertex (0,0).`,
+String.raw`@(i)\ y=|x-1|+1:\ \text{shift right 1, up 1. Vertex }(1,1).`,
+String.raw`@(ii)\ y=|x+1|-1:\ \text{shift left 1, down 1. Vertex }(-1,-1).`,
+String.raw`@(iii)\ y=|x+2|-3:\ \text{shift left 2, down 3. Vertex }(-2,-3).`],
+ans:String.raw`Three V-shaped graphs with vertices \((1,1)\), \((-1,-1)\), \((-2,-3)\).`,
+hint:"Find the vertex first: where the inside of |...| equals zero.",
+mistake:"Mixing up the direction of the shift: |x-1| moves right, |x+1| moves left.",
+flag:null}
+);
+// Volume I - Easy 5-mark questions (Q13-Q24)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"1-5-13",vol:1,marks:5,topic:"transf",
+q:String.raw`Using the graph of \(y=x^3\), draw (i) \(y=-x^3\), (ii) \(y=x^3+1\), (iii) \(y=x^3-1\), (iv) \(y=(x+1)^3\), on the same scale.`,
+steps:[String.raw`@(i)\ y=-x^3:\ \text{reflect } y=x^3 \text{ in the x-axis.}`,
+String.raw`@(ii)\ y=x^3+1:\ \text{shift up 1. Passes through }(0,1).`,
+String.raw`@(iii)\ y=x^3-1:\ \text{shift down 1. Passes through }(0,-1).`,
+String.raw`@(iv)\ y=(x+1)^3:\ \text{shift left 1. Passes through }(-1,0).`,
+String.raw`\text{Table: } x=-2,-1,0,1,2 \Rightarrow \ x^3=-8,-1,0,1,8`],
+ans:String.raw`Four cubic curves: the reflection \(y=-x^3\); the shifts \(y=x^3\pm1\) (up and down 1); and \(y=(x+1)^3\) (left 1).`,
+hint:"Compare each new equation with y = x^3 term by term.",
+mistake:"Reflecting in the y-axis (x→-x) gives the same curve for x^3, so the sign must go on the whole function.",
+flag:null},
+
+{id:"1-5-14",vol:1,marks:5,topic:"trigtr",
+q:String.raw`From the curve \(y=\sin x\), draw (i) \(y=\sin(-x)\), (ii) \(y=\sin(2x)\), (iii) \(y=\sin\!\left(\frac{\pi}{2}-x\right)\).`,
+steps:[String.raw`@(i)\ \sin(-x)=-\sin x:\ \text{reflect } \sin x \text{ in the x-axis (same period }2\pi).`,
+String.raw`@(ii)\ \sin(2x):\ \text{period halves to }\pi,\ \text{so the graph is compressed horizontally by a factor of 2.}`,
+String.raw`@(iii)\ \sin\!\left(\frac{\pi}{2}-x\right)=\cos x:\ \text{this is the cosine curve, which is }\sin x\text{ shifted left by }\frac{\pi}{2}.`],
+ans:String.raw`(i) reflection of \(\sin x\) in the x-axis; (ii) \(\sin 2x\), period \(\pi\); (iii) \(\cos x\).`,
+hint:"Use identities first: sin(-x) = -sin x and sin(π/2 - x) = cos x. Then draw.",
+mistake:"Treating sin(2x) as a stretch. Doubling x compresses the graph and halves the period.",
+flag:null},
+
+{id:"1-5-15",vol:1,marks:5,topic:"log",
+q:String.raw`If \(\dfrac{\log x}{y-z}=\dfrac{\log y}{z-x}=\dfrac{\log z}{x-y}\), prove that \(xyz=1\).`,
+steps:[String.raw`\text{Let each ratio equal }k:\quad \log x=k(y-z),\ \log y=k(z-x),\ \log z=k(x-y)`,
+String.raw`\text{Add the three equations:}\quad \log x+\log y+\log z = k\big[(y-z)+(z-x)+(x-y)\big]=0`,
+String.raw`\log(xyz)=0 \Rightarrow xyz=10^0=1`],
+ans:String.raw`\(xyz=1\)`,
+hint:"Give the common ratio a name, k, then add the three equations.",
+mistake:"Forgetting that adding the right-hand sides makes everything cancel to zero.",
+flag:null},
+
+{id:"1-5-16",vol:1,marks:5,topic:"log",
+q:String.raw`If \(a^2+b^2=7ab\), prove that \(\log\!\left(\dfrac{a+b}{3}\right)=\dfrac{1}{2}(\log a+\log b)\).`,
+steps:[String.raw`a^2+b^2+2ab=7ab+2ab=9ab`,
+String.raw`(a+b)^2=9ab \Rightarrow \left(\frac{a+b}{3}\right)^2=ab`,
+String.raw`2\log\!\left(\frac{a+b}{3}\right)=\log(ab)=\log a+\log b`,
+String.raw`\log\!\left(\frac{a+b}{3}\right)=\frac{1}{2}(\log a+\log b)`],
+ans:String.raw`Proved: \(\log\!\left(\dfrac{a+b}{3}\right)=\dfrac{1}{2}(\log a+\log b)\).`,
+hint:"Add 2ab to both sides to make a perfect square (a+b)^2.",
+mistake:"Taking log of a sum: log(a+b) is not log a + log b. Work with the squared form first.",
+flag:null},
+
+{id:"1-5-17",vol:1,marks:5,topic:"log",
+q:String.raw`Prove that \(\log\dfrac{75}{16}-2\log\dfrac{5}{9}+\log\dfrac{32}{243}=\log 2\).`,
+steps:[String.raw`\log\frac{75}{16}=\log 75-\log 16=\log 3+\log 25-\log 16`,
+String.raw`2\log\frac{5}{9}=\log\frac{25}{81}=\log 25-\log 81`,
+String.raw`\log\frac{32}{243}=\log 32-\log 243=\log 2+\log 16-\log 3-\log 81`,
+String.raw`\text{Adding all:}\ \ \big(\log 3+\log 25-\log 16\big)-\big(\log 25-\log 81\big)+\big(\log 2+\log 16-\log 3-\log 81\big)=\log 2`,
+String.raw`\text{Check: }\frac{75}{16}\cdot\frac{81}{25}\cdot\frac{32}{243}=\frac{3\cdot 81\cdot 2}{243}=2`],
+ans:String.raw`Proved: the left side equals \(\log 2\).`,
+hint:"Rewrite each number as a product of prime factors, then collect terms.",
+mistake:"Writing 2 log(5/9) as log(25/91). The correct denominator is 81 = 9^2.",
+flag:{type:"printing-error",printed:String.raw`Printed working: \(2\log\frac{5}{9}=\log\frac{25}{91}\).`,correct:String.raw`\(2\log\frac{5}{9}=\log\frac{25}{81}\), since \(9^2=81\).`,why:String.raw`Typing error in the printed solution. The final result is still \(\log 2\).`}},
+
+{id:"1-5-18",vol:1,marks:5,topic:"pf",
+q:String.raw`Resolve \(\dfrac{x^2+x+1}{x^2-5x+6}\) into partial fractions.`,
+steps:[String.raw`\text{Degree of numerator}=\text{degree of denominator}\Rightarrow \text{divide first.}`,
+String.raw`\frac{x^2+x+1}{x^2-5x+6}=1+\frac{6x-5}{(x-2)(x-3)}`,
+String.raw`\frac{6x-5}{(x-2)(x-3)}=\frac{A}{x-2}+\frac{B}{x-3}\Rightarrow 6x-5=A(x-3)+B(x-2)`,
+String.raw`x=2:\ 7=-A \Rightarrow A=-7;\qquad x=3:\ 13=B`,
+String.raw`\therefore \frac{x^2+x+1}{x^2-5x+6}=1-\frac{7}{x-2}+\frac{13}{x-3}`],
+ans:String.raw`\(1-\dfrac{7}{x-2}+\dfrac{13}{x-3}\)`,
+hint:"Divide first because the degrees are equal. Then cover-up method at x=2 and x=3.",
+mistake:"Skipping the division step. Partial fractions need a proper fraction (degree of numerator < denominator).",
+flag:null},
+
+{id:"1-5-19",vol:1,marks:5,topic:"pf",
+q:String.raw`Resolve \(\dfrac{2x}{(x^2+1)(x-1)}\) into partial fractions.`,
+steps:[String.raw`\frac{2x}{(x^2+1)(x-1)}=\frac{A}{x-1}+\frac{Bx+C}{x^2+1}`,
+String.raw`2x=A(x^2+1)+(Bx+C)(x-1)`,
+String.raw`x=1:\ 2=2A\Rightarrow A=1`,
+String.raw`x^2\text{ coefficient}:\ 0=A+B\Rightarrow B=-1;\qquad \text{constant}:\ 0=A-C\Rightarrow C=1`,
+String.raw`\therefore \frac{2x}{(x^2+1)(x-1)}=\frac{1}{x-1}+\frac{1-x}{x^2+1}`],
+ans:String.raw`\(\dfrac{1}{x-1}+\dfrac{1-x}{x^2+1}\)`,
+hint:"The quadratic factor needs a linear numerator Bx + C.",
+mistake:"Using a constant numerator over x^2+1. An irreducible quadratic needs Bx + C.",
+flag:null},
+
+{id:"1-5-20",vol:1,marks:5,topic:"pf",
+q:String.raw`Resolve \(\dfrac{x+1}{x^2(x-1)}\) into partial fractions.`,
+steps:[String.raw`\frac{x+1}{x^2(x-1)}=\frac{A}{x}+\frac{B}{x^2}+\frac{C}{x-1}`,
+String.raw`x+1=Ax(x-1)+B(x-1)+Cx^2`,
+String.raw`x=0:\ 1=-B\Rightarrow B=-1;\qquad x=1:\ 2=C`,
+String.raw`x^2\text{ coefficient}:\ 0=A+C\Rightarrow A=-2`,
+String.raw`\therefore \frac{x+1}{x^2(x-1)}=-\frac{2}{x}-\frac{1}{x^2}+\frac{2}{x-1}`],
+ans:String.raw`\(-\dfrac{2}{x}-\dfrac{1}{x^2}+\dfrac{2}{x-1}\)`,
+hint:"A repeated factor x^2 needs two terms, A/x and B/x^2.",
+mistake:"Writing only one term for the repeated factor x^2.",
+flag:null},
+
+{id:"1-5-21",vol:1,marks:5,topic:"surd",
+q:String.raw`Simplify \(\dfrac{1}{3-\sqrt8}-\dfrac{1}{\sqrt8-\sqrt7}+\dfrac{1}{\sqrt7-\sqrt6}-\dfrac{1}{\sqrt6-\sqrt5}+\dfrac{1}{\sqrt5-2}\).`,
+steps:[String.raw`\frac{1}{3-\sqrt8}=\frac{3+\sqrt8}{9-8}=3+\sqrt8`,
+String.raw`\frac{1}{\sqrt8-\sqrt7}=\sqrt8+\sqrt7,\qquad \frac{1}{\sqrt7-\sqrt6}=\sqrt7+\sqrt6`,
+String.raw`\frac{1}{\sqrt6-\sqrt5}=\sqrt6+\sqrt5,\qquad \frac{1}{\sqrt5-2}=\frac{\sqrt5+2}{5-4}=\sqrt5+2`,
+String.raw`\text{Sum}=(3+\sqrt8)-(\sqrt8+\sqrt7)+(\sqrt7+\sqrt6)-(\sqrt6+\sqrt5)+(\sqrt5+2)=3+2=5`],
+ans:String.raw`\(5\)`,
+hint:"Rationalise each term. Most square roots then cancel in pairs.",
+mistake:"Rationalising with the wrong conjugate, or missing the minus signs in front of the second and fourth terms.",
+flag:null},
+
+{id:"1-5-22",vol:1,marks:5,topic:"ind",
+q:String.raw`By the principle of mathematical induction, prove that for all integers \(n\ge 1\): \(1+2+3+\cdots+n=\dfrac{n(n+1)}{2}\).`,
+steps:[String.raw`\textbf{Base }n=1:\ \text{LHS}=1,\ \text{RHS}=\frac{1\cdot 2}{2}=1 \Rightarrow P(1)\text{ true}`,
+String.raw`\textbf{Assume }P(k):\ 1+2+\cdots+k=\frac{k(k+1)}{2}`,
+String.raw`\textbf{Show }P(k+1):\ 1+\cdots+k+(k+1)=\frac{k(k+1)}{2}+(k+1)=\frac{(k+1)(k+2)}{2}`,
+String.raw`\text{This is the formula with }n=k+1\Rightarrow P(k+1)\text{ true.}\ \therefore P(n)\text{ true for all }n\ge 1.`],
+ans:String.raw`Proved by induction.`,
+hint:"Base case first. In the step, add (k+1) to both sides of P(k) and factorise.",
+mistake:"Assuming P(k+1) without showing the algebra that gives the formula with k+1.",
+flag:null},
+
+{id:"1-5-23",vol:1,marks:5,topic:"ind",
+q:String.raw`By induction, prove that for all \(n\ge 1\): \(1\cdot 2+2\cdot 3+3\cdot 4+\cdots+n(n+1)=\dfrac{n(n+1)(n+2)}{3}\).`,
+steps:[String.raw`\textbf{Base }n=1:\ \text{LHS}=2,\ \text{RHS}=\frac{1\cdot 2\cdot 3}{3}=2 \Rightarrow P(1)\text{ true}`,
+String.raw`\textbf{Assume }P(k):\ \sum_{i=1}^{k} i(i+1)=\frac{k(k+1)(k+2)}{3}`,
+String.raw`\textbf{Show }P(k+1):\ \frac{k(k+1)(k+2)}{3}+(k+1)(k+2)=(k+1)(k+2)\left(\frac{k}{3}+1\right)`,
+String.raw`=(k+1)(k+2)\cdot\frac{k+3}{3}=\frac{(k+1)(k+2)(k+3)}{3}\ \Rightarrow P(k+1)\text{ true}`],
+ans:String.raw`Proved by induction.`,
+hint:"In the step, factor out (k+1)(k+2) and simplify the remaining bracket.",
+mistake:"Writing P(k+1) with (k+1)(k+2) only. The correct right-hand side has three factors, ending in (k+3).",
+flag:{type:"printing-error",printed:String.raw`Printed step: \(P(k+1)=\dfrac{(k+1)(k+2)}{3}\).`,correct:String.raw`\(P(k+1)=\dfrac{(k+1)(k+2)(k+3)}{3}\).`,why:String.raw`The factor (k+3) is missing from the printed expression. The final RHS in the printed answer is correct.`}},
+
+{id:"1-5-24",vol:1,marks:5,topic:"ind",
+q:String.raw`By induction, prove that for every natural number \(n\): \(\dfrac{1}{1\cdot 2}+\dfrac{1}{2\cdot 3}+\cdots+\dfrac{1}{n(n+1)}=\dfrac{n}{n+1}\).`,
+steps:[String.raw`\textbf{Base }n=1:\ \text{LHS}=\frac{1}{2},\ \text{RHS}=\frac{1}{2}\Rightarrow P(1)\text{ true}`,
+String.raw`\textbf{Assume }P(k):\ \sum_{i=1}^{k}\frac{1}{i(i+1)}=\frac{k}{k+1}`,
+String.raw`\textbf{Show }P(k+1):\ \frac{k}{k+1}+\frac{1}{(k+1)(k+2)}=\frac{k(k+2)+1}{(k+1)(k+2)}=\frac{(k+1)^2}{(k+1)(k+2)}=\frac{k+1}{k+2}`,
+String.raw`\Rightarrow P(k+1)\text{ true.}`],
+ans:String.raw`Proved by induction.`,
+hint:"Add the next term 1/((k+1)(k+2)) to k/(k+1) and combine over a common denominator.",
+mistake:"Getting the numerator k(k+2)+1 wrong. It factorises to (k+1)^2.",
+flag:null}
+);
+// Volume I - Easy 5-mark questions (Q25-Q35)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"1-5-25",vol:1,marks:5,topic:"ind",
+q:String.raw`By induction, prove that \(1^2+2^2+\cdots+n^2=\dfrac{n(n+1)(2n+1)}{6}\) for all \(n\ge 1\).`,
+steps:[String.raw`\textbf{Base }n=1:\ \text{LHS}=1,\ \text{RHS}=\frac{1\cdot 2\cdot 3}{6}=1`,
+String.raw`\textbf{Assume }P(k).\ \text{Then } 1^2+\cdots+(k+1)^2=\frac{k(k+1)(2k+1)}{6}+(k+1)^2`,
+String.raw`=(k+1)\left[\frac{k(2k+1)+6(k+1)}{6}\right]=(k+1)\frac{2k^2+7k+6}{6}=\frac{(k+1)(k+2)(2k+3)}{6}`,
+String.raw`\text{This is }P(k+1)\text{, so the result holds for all }n.`],
+ans:String.raw`Proved by induction.`,
+hint:"In the step, factor out (k+1) and factorise 2k^2+7k+6 = (k+2)(2k+3).",
+mistake:"Not factorising 2k^2+7k+6, so the final form (k+2)(2k+3) is not reached.",
+flag:null},
+
+{id:"1-5-26",vol:1,marks:5,topic:"ind",
+q:String.raw`By induction, prove that \(1^3+2^3+\cdots+n^3=\left[\dfrac{n(n+1)}{2}\right]^2\) for all \(n\ge 1\).`,
+steps:[String.raw`\textbf{Base }n=1:\ \text{LHS}=1,\ \text{RHS}=\left(\frac{1\cdot 2}{2}\right)^2=1`,
+String.raw`\textbf{Assume }P(k).\ \text{Then } \left[\frac{k(k+1)}{2}\right]^2+(k+1)^3=(k+1)^2\left[\frac{k^2}{4}+(k+1)\right]`,
+String.raw`=(k+1)^2\cdot\frac{k^2+4k+4}{4}=(k+1)^2\left[\frac{(k+2)}{2}\right]^2=\left[\frac{(k+1)(k+2)}{2}\right]^2`,
+String.raw`\text{This is }P(k+1).`],
+ans:String.raw`Proved by induction.`,
+hint:"Factor (k+1)^2 out and recognise k^2+4k+4 as (k+2)^2.",
+mistake:"Expanding everything instead of spotting the perfect square k^2+4k+4.",
+flag:null},
+
+{id:"1-5-27",vol:1,marks:5,topic:"ind",
+q:String.raw`By induction, prove that \(3^{2n+2}-8n-9\) is divisible by \(8\) for all \(n\ge 1\).`,
+steps:[String.raw`\textbf{Base }n=1:\ 3^4-8-9=81-17=64=8\cdot 8`,
+String.raw`\textbf{Assume }P(k):\ 3^{2k+2}-8k-9=8C\text{ for some integer }C.`,
+String.raw`3^{2k+4}-8(k+1)-9=9\cdot 3^{2k+2}-8k-17=9(8C+8k+9)-8k-17`,
+String.raw`=72C+72k+81-8k-17=72C+64k+64=8(9C+8k+8)`,
+String.raw`\text{Since }9C+8k+8\text{ is an integer, }P(k+1)\text{ holds.}`],
+ans:String.raw`Proved: \(3^{2n+2}-8n-9\) is divisible by 8.`,
+hint:"Write 3^{2k+4} as 9 times 3^{2k+2}, then substitute the hypothesis.",
+mistake:"Miscalculating the constant term. 81 - 17 = 64, so the bracket ends in +8.",
+flag:{type:"printed-error",printed:String.raw`Printed step: \(8(9C+8k+1)\).`,correct:String.raw`\(8(9C+8k+8)\). Check: \(72k+81-8k-17=64k+64=8(8k+8)\).`,why:String.raw`The constant term is wrong in the printed line. The conclusion (divisibility by 8) still holds.`}},
+
+{id:"1-5-28",vol:1,marks:5,topic:"approx",
+q:String.raw`Show that for large \(x\): \(\sqrt[3]{x^3+7}-\sqrt[3]{x^3+4}\approx\dfrac{1}{x^2}\).`,
+steps:[String.raw`\sqrt[3]{x^3+7}=x\left(1+\frac{7}{x^3}\right)^{1/3}\approx x\left(1+\frac{7}{3x^3}\right)=x+\frac{7}{3x^2}`,
+String.raw`\sqrt[3]{x^3+4}=x\left(1+\frac{4}{x^3}\right)^{1/3}\approx x+\frac{4}{3x^2}`,
+String.raw`\text{Difference}\approx\frac{7}{3x^2}-\frac{4}{3x^2}=\frac{3}{3x^2}=\frac{1}{x^2}`],
+ans:String.raw`\(\sqrt[3]{x^3+7}-\sqrt[3]{x^3+4}\approx\dfrac{1}{x^2}\)`,
+hint:"Factor out x, then use (1+u)^{1/3} ≈ 1 + u/3 for small u = c/x^3.",
+mistake:"Keeping only the first term of the binomial and getting zero.",
+flag:null},
+
+{id:"1-5-29",vol:1,marks:5,topic:"approx",
+q:String.raw`Show that for large \(x\): \(\sqrt[3]{x^3+6}-\sqrt[3]{x^3+3}\approx\dfrac{1}{x^2}\).`,
+steps:[String.raw`\sqrt[3]{x^3+6}\approx x+\frac{6}{3x^2}=x+\frac{2}{x^2}`,
+String.raw`\sqrt[3]{x^3+3}\approx x+\frac{3}{3x^2}=x+\frac{1}{x^2}`,
+String.raw`\text{Difference}\approx\frac{2}{x^2}-\frac{1}{x^2}=\frac{1}{x^2}`],
+ans:String.raw`\(\approx\dfrac{1}{x^2}\)`,
+hint:"Same method as the previous question with 6 and 3.",
+mistake:"Dividing by 3 twice.",
+flag:null},
+
+{id:"1-5-30",vol:1,marks:5,topic:"approx",
+q:String.raw`Show that for small \(x\): \(\sqrt{\dfrac{1-x}{1+x}}\approx 1-x+\dfrac{x^2}{2}\).`,
+steps:[String.raw`\sqrt{\frac{1-x}{1+x}}=(1-x)^{1/2}(1+x)^{-1/2}`,
+String.raw`(1-x)^{1/2}\approx 1-\frac{x}{2}-\frac{x^2}{8};\qquad (1+x)^{-1/2}\approx 1-\frac{x}{2}+\frac{3x^2}{8}`,
+String.raw`\text{Multiply: }\left(1-\frac{x}{2}-\frac{x^2}{8}\right)\left(1-\frac{x}{2}+\frac{3x^2}{8}\right)`,
+String.raw`=1-x+\left(\frac{3}{8}+\frac{1}{4}-\frac{1}{8}\right)x^2=1-x+\frac{x^2}{2}`],
+ans:String.raw`\(\approx 1-x+\dfrac{x^2}{2}\)`,
+hint:"Expand each bracket with the binomial series up to x^2, then multiply and collect terms.",
+mistake:"Dropping the x^2 terms from one factor before multiplying, which changes the x^2 coefficient.",
+flag:null},
+
+{id:"1-5-31",vol:1,marks:5,topic:"pair",
+q:String.raw`Show that \(2x^2-xy-3y^2-6x+19y-20=0\) represents a pair of straight lines. Find the angle between them.`,
+steps:[String.raw`a=2,\ 2h=-1,\ b=-3,\ 2g=-6,\ 2f=19,\ c=-20`,
+String.raw`\Delta=abc+2fgh-af^2-bg^2-ch^2=120+28.5-180.5+27+5=0`,
+String.raw`\text{Hence a pair of straight lines.}`,
+String.raw`h^2-ab=\tfrac14+6=\tfrac{25}{4}>0 \Rightarrow \text{intersecting lines.}`,
+String.raw`\tan\theta=\frac{2\sqrt{h^2-ab}}{a+b}=\frac{2\cdot\frac52}{2-3}=\left|\frac{5}{-1}\right|=5\Rightarrow \theta=\tan^{-1}5`],
+ans:String.raw`Pair of straight lines (\(\Delta=0\)), intersecting, with angle \(\theta=\tan^{-1}5\).`,
+hint:"Check Delta = 0 first with the formula abc + 2fgh - af^2 - bg^2 - ch^2.",
+mistake:"Using h = -1 instead of h = -1/2 (the xy term is 2hxy).",
+flag:null},
+
+{id:"1-5-32",vol:1,marks:5,topic:"pair",
+q:String.raw`Find \(k\) so that \(12x^2+7xy-12y^2-x+7y+k=0\) represents a pair of straight lines. Show that they are intersecting and perpendicular.`,
+steps:[String.raw`a=12,\ b=-12,\ c=k,\ h=\tfrac72,\ g=-\tfrac12,\ f=\tfrac72`,
+String.raw`\Delta=abc+2fgh-af^2-bg^2-ch^2=-144k-\tfrac{49}{4}-147+3-\tfrac{49k}{4}=-\tfrac{625}{4}(k+1)=0`,
+String.raw`\Rightarrow k=-1`,
+String.raw`h^2-ab=\tfrac{49}{4}+144=\tfrac{625}{4}>0\Rightarrow \text{intersecting.}`,
+String.raw`a+b=12-12=0\Rightarrow \text{perpendicular lines.}`],
+ans:String.raw`\(k=-1\). The lines are intersecting (\(h^2-ab>0\)) and perpendicular (\(a+b=0\)).`,
+hint:"Set Delta = 0 and solve for k. Then check h^2 - ab and a + b separately.",
+mistake:"Stopping after k = -1 without answering the intersecting part of the question.",
+flag:{type:"incomplete",printed:String.raw`The printed solution shows \(k=-1\) and \(a+b=0\) (perpendicular). It does not state the intersecting check.`,correct:String.raw`\(h^2-ab=\frac{625}{4}>0\), so the lines are intersecting.`,why:String.raw`The question asks for parallel or intersecting. The check is added here.`}},
+
+{id:"1-5-33",vol:1,marks:5,topic:"pair",
+q:String.raw`If \(\lambda x^2-10xy+12y^2+5x-16y-3=0\) represents a pair of straight lines, find \(\lambda\), the separate equations of the lines, and the angle between them.`,
+steps:[String.raw`a=\lambda,\ b=12,\ c=-3,\ h=-5,\ g=\tfrac52,\ f=-8`,
+String.raw`\Delta=-36\lambda+200-64\lambda-75+75=-100\lambda+200=0\Rightarrow \lambda=2`,
+String.raw`2x^2-10xy+12y^2=2(x-2y)(x-3y)\ \text{ and the lines are }(2x-4y+6)(x-3y-\tfrac12)=0`,
+String.raw`\Rightarrow x-2y+3=0\quad\text{and}\quad 2x-6y-1=0`,
+String.raw`\tan\theta=\frac{2\sqrt{25-24}}{2+12}=\frac{1}{7}\Rightarrow \theta=\tan^{-1}\tfrac17`],
+ans:String.raw`\(\lambda=2\); lines \(x-2y+3=0\) and \(2x-6y-1=0\); \(\theta=\tan^{-1}\tfrac17\).`,
+hint:"Once lambda is known, factor the quadratic part as a product of two linear factors.",
+mistake:"Forgetting the separate lines. The printed solution gives only lambda and the angle.",
+flag:{type:"incomplete",printed:String.raw`The printed solution gives \(\lambda=2\) and the angle, but not the separate equations.`,correct:String.raw`Separate lines: \(x-2y+3=0\) and \(2x-6y-1=0\). Check: \((x-2y+3)\cdot 2(x-3y-\tfrac12)\) expands back to the original.`,why:String.raw`The question asks for the separate lines. They are derived and verified here.`}},
+
+{id:"1-5-34",vol:1,marks:5,topic:"pair",
+q:String.raw`Show that \(9x^2-24xy+16y^2-12x+16y-12=0\) represents parallel lines, and find the distance between them.`,
+steps:[String.raw`h^2-ab=144-144=0\Rightarrow \text{parallel lines.}`,
+String.raw`\text{The quadratic part is }(3x-4y)^2.\ \text{Let the lines be }3x-4y+p=0,\ 3x-4y+q=0.`,
+String.raw`\text{Matching: }p+q=-4,\ pq=-12\Rightarrow p=2,\ q=-6`,
+String.raw`\text{Distance}=\frac{|p-q|}{\sqrt{3^2+4^2}}=\frac{|2-(-6)|}{5}=\frac{8}{5}`,
+String.raw`\text{Check with the formula: }2\sqrt{\frac{g^2-ac}{a(a+b)}}=2\sqrt{\frac{144}{225}}=\frac{8}{5}`],
+ans:String.raw`Parallel lines (\(h^2=ab\)); distance \(=\dfrac{8}{5}\) units.`,
+hint:"Factor the quadratic part as a perfect square and find the two constant terms.",
+mistake:"Taking the square root of the final ratio. 2 × (4/5) = 8/5 with no further root.",
+flag:{type:"printed-error",printed:String.raw`Printed distance: \(\sqrt{\dfrac{8}{5}}\).`,correct:String.raw`\(\dfrac{8}{5}\). Check: the formula gives \(2\sqrt{144/225}=2\cdot\frac{12}{15}=\frac{8}{5}\).`,why:String.raw`The printed working reaches 2·(4/5) but then writes a square root, which is not in the formula.`}},
+
+{id:"1-5-35",vol:1,marks:5,topic:"pair",
+q:String.raw`Show that \(4x^2+4xy+y^2-6x-3y-4=0\) represents parallel lines, and find the distance between them.`,
+steps:[String.raw`h^2-ab=4-4=0\Rightarrow \text{parallel lines.}`,
+String.raw`\text{Let }u=2x+y:\ u^2-3u-4=0\Rightarrow (u-4)(u+1)=0`,
+String.raw`\text{Lines: }2x+y-4=0\ \text{and}\ 2x+y+1=0`,
+String.raw`\text{Distance}=\frac{|-4-1|}{\sqrt{2^2+1^2}}=\frac{5}{\sqrt5}=\sqrt5`],
+ans:String.raw`Parallel lines \(2x+y-4=0\) and \(2x+y+1=0\); distance \(\sqrt5\) units.`,
+hint:"Notice that the quadratic part is a perfect square in 2x+y.",
+mistake:"Using the wrong sign for the constants. The lines are 2x+y-4=0 and 2x+y+1=0.",
+flag:null}
+);
+// Volume I - Easy 2 and 3 mark questions (Q1-Q13)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"1-23-01",vol:1,marks:"2&3",topic:"sets",
+q:String.raw`If \(n[P(A)]=1024\), \(n(A\cup B)=15\) and \(n[P(B)]=32\), find \(n(A\cap B)\).`,
+steps:[String.raw`2^{n(A)}=1024 \Rightarrow n(A)=10;\qquad 2^{n(B)}=32 \Rightarrow n(B)=5`,
+String.raw`n(A\cap B)=n(A)+n(B)-n(A\cup B)=10+5-15=0`],
+ans:String.raw`\(n(A\cap B)=0\) (the sets are disjoint).`,
+hint:"Use n[P(X)] = 2^{n(X)} to get n(A) and n(B) first.",
+mistake:"Taking n(A) = 1024 instead of solving 2^{n(A)} = 1024.",flag:null},
+
+{id:"1-23-02",vol:1,marks:"2&3",topic:"sets",
+q:String.raw`If \(n(A\cap B)=3\) and \(n(A\cup B)=10\), find \(n[P(A\triangle B)]\).`,
+steps:[String.raw`n(A\triangle B)=n(A\cup B)-n(A\cap B)=10-3=7`,
+String.raw`n[P(A\triangle B)]=2^7=128`],
+ans:String.raw`\(128\)`,hint:"The symmetric difference is the union minus the intersection.",
+mistake:"Using n(A) + n(B) - n(A∩B) for the symmetric difference.",flag:null},
+
+{id:"1-23-03",vol:1,marks:"2&3",topic:"comp",
+q:String.raw`If \(f=\{(1,2),(3,4),(2,2)\}\) and \(g=\{(2,1),(3,1),(4,2)\}\), find \(g\circ f\) and \(f\circ g\).`,
+steps:[String.raw`\text{For }g\circ f\text{ apply }f\text{ first, then }g.`,
+String.raw`f(1)=2\Rightarrow g(2)=1;\quad f(3)=4\Rightarrow g(4)=2;\quad f(2)=2\Rightarrow g(2)=1`,
+String.raw`g\circ f=\{(1,1),(2,1),(3,2)\}`,
+String.raw`\text{For }f\circ g\text{ apply }g\text{ first, then }f.`,
+String.raw`g(2)=1 \Rightarrow f(1)=2 \text{ gives }(2,2);\quad g(3)=1 \Rightarrow f(1)=2 \text{ gives }(3,2);\quad g(4)=2 \Rightarrow f(2)=2 \text{ gives }(4,2)`,
+String.raw`f\circ g=\{(2,2),(3,2),(4,2)\}`],
+ans:String.raw`\(g\circ f=\{(1,1),(2,1),(3,2)\}\) and \(f\circ g=\{(2,2),(3,2),(4,2)\}\).`,
+hint:"For (g∘f)(x), find f(x) first, then apply g to that value.",
+mistake:"Reversing the order: f∘g means apply g first.",flag:null},
+
+{id:"1-23-04",vol:1,marks:"2&3",topic:"sets",
+q:String.raw`For a set \(A\), \(A\times A\) has 16 elements, and two of its elements are \((1,3)\) and \((0,2)\). Find the elements of \(A\).`,
+steps:[String.raw`n(A\times A)=16=4\times 4\Rightarrow n(A)=4`,
+String.raw`(1,3)\in A\times A\Rightarrow 1,3\in A;\qquad (0,2)\in A\times A\Rightarrow 0,2\in A`,
+String.raw`A=\{0,1,2,3\}`],
+ans:String.raw`\(A=\{0,1,2,3\}\)`,hint:"n(A×A) = (n(A))^2.",
+mistake:"Taking n(A) = 16, which is n(A×A) not n(A).",flag:null},
+
+{id:"1-23-05",vol:1,marks:"2&3",topic:"modu",
+q:String.raw`Solve \(|2x-3|=|x-5|\).`,
+steps:[String.raw`\text{Case 1: } 2x-3=x-5 \Rightarrow x=-2`,
+String.raw`\text{Case 2: } 2x-3=-(x-5)=-x+5 \Rightarrow 3x=8 \Rightarrow x=\frac{8}{3}`],
+ans:String.raw`\(x=-2\) or \(x=\dfrac{8}{3}\).`,hint:"Split |A| = |B| into A = B and A = -B.",
+mistake:"Forgetting the second case (A = -B).",flag:null},
+
+{id:"1-23-06",vol:1,marks:"2&3",topic:"modu",
+q:String.raw`Solve \(|x-9|<2\).`,
+steps:[String.raw`-2<x-9<2\Rightarrow -2+9<x<2+9`,String.raw`7<x<11`],
+ans:String.raw`\(7<x<11\).`,hint:"Rewrite |u| < a as -a < u < a.",
+mistake:"Writing 7 < x > 11, which is impossible. It should be 7 < x < 11.",
+flag:{type:"printing-error",printed:String.raw`Printed answer: "\(7<x>11\)".`,correct:String.raw`\(7<x<11\).`,why:String.raw`Typing error. The working in the printed solution gives the right bounds.`}},
+
+{id:"1-23-07",vol:1,marks:"2&3",topic:"quad",
+q:String.raw`Find the quadratic equation whose roots are \(7\) and \(-3\).`,
+steps:[String.raw`\alpha+\beta=7+(-3)=4;\qquad \alpha\beta=-21`,
+String.raw`x^2-(\alpha+\beta)x+\alpha\beta=0\Rightarrow x^2-4x-21=0`],
+ans:String.raw`\(x^2-4x-21=0\)`,hint:"Use x^2 - (sum)x + product = 0.",
+mistake:"Writing x^2 - 4x + 21 by using the wrong sign on the product.",flag:null},
+
+{id:"1-23-08",vol:1,marks:"2&3",topic:"quad",
+q:String.raw`Solve \(3x^2+5x-2\le 0\).`,
+steps:[String.raw`3x^2+5x-2=(3x-1)(x+2)=3(x+2)\left(x-\tfrac13\right)`,
+String.raw`\text{Roots: }x=-2,\ \tfrac13;\ \text{the parabola opens upward, so }\le 0\text{ between the roots.}`],
+ans:String.raw`\(x\in\left[-2,\tfrac13\right]\).`,hint:"Factorise, find the roots, then choose the interval where the quadratic is negative.",
+mistake:"Choosing the outside of the roots. For an upward parabola, ≤ 0 is between the roots.",flag:null},
+
+{id:"1-23-09",vol:1,marks:"2&3",topic:"quad",
+q:String.raw`Solve \(2x^2+x-15\le 0\).`,
+steps:[String.raw`2x^2+x-15=(2x-5)(x+3)=2(x+3)\left(x-\tfrac52\right)`,
+String.raw`\text{Roots: }x=-3,\ \tfrac52;\ \text{between the roots the value is }\le 0.`],
+ans:String.raw`\(x\in\left[-3,\tfrac52\right]\).`,hint:"Same method as the previous question.",
+mistake:"Mis-factorising 2x^2+x-15. Check by expanding: (2x-5)(x+3) = 2x^2+x-15.",flag:null},
+
+{id:"1-23-10",vol:1,marks:"2&3",topic:"quad",
+q:String.raw`Solve \(-x^2+3x-2\ge 0\).`,
+steps:[String.raw`-x^2+3x-2\ge 0\iff x^2-3x+2\le 0\iff (x-1)(x-2)\le 0`,
+String.raw`\text{Roots }1,2;\ \text{between the roots: }x\in[1,2].`],
+ans:String.raw`\(x\in[1,2]\).`,hint:"Multiply by -1 and reverse the inequality sign.",
+mistake:"Forgetting to reverse the inequality when multiplying by -1.",
+flag:{type:"printed-error",printed:String.raw`The printed answer sentence reads "values of x lie between -3 and 5/2", copied from Q9. The working gives \(x\in[1,2]\).`,correct:String.raw`\(x\in[1,2]\).`,why:String.raw`The working is correct. Only the text sentence under the answer is wrong (a copy from Q9).`}},
+
+{id:"1-23-11",vol:1,marks:"2&3",topic:"log",
+q:String.raw`Find the value of \(\log_9 27-\log_{27}9\).`,
+steps:[String.raw`\log_9 27=\log_{3^2}3^3=\frac{3}{2};\qquad \log_{27}9=\log_{3^3}3^2=\frac{2}{3}`,
+String.raw`\frac32-\frac23=\frac{9-4}{6}=\frac56`],
+ans:String.raw`\(\dfrac56\)`,hint:"Write 27 = 3^3 and 9 = 3^2 and use log_{a^m} b^n = (n/m) log_a b.",
+mistake:"Subtracting numerators and denominators separately (3/2 - 2/3 is not (3-2)/(2-3)).",flag:null},
+
+{id:"1-23-12",vol:1,marks:"2&3",topic:"log",
+q:String.raw`Find the value of \(\log_3 5\cdot\log_{25}27\).`,
+steps:[String.raw`\log_{25}27=\log_{5^2}3^3=\frac{3}{2}\log_5 3`,
+String.raw`\log_3 5\cdot\frac32\log_5 3=\frac32\cdot(\log_3 5\cdot\log_5 3)=\frac32\cdot 1=\frac32`],
+ans:String.raw`\(\dfrac32\)`,hint:"Use the change of base: log_a b · log_b a = 1.",
+mistake:"Forgetting the factor 3/2 from log_{25} 27.",flag:null},
+
+{id:"1-23-13",vol:1,marks:"2&3",topic:"surd",
+q:String.raw`Find the square root of \(7-4\sqrt3\).`,
+steps:[String.raw`\text{Assume }\sqrt{7-4\sqrt3}=\sqrt a-\sqrt b\text{ with }a+b=7,\ 2\sqrt{ab}=4\sqrt3`,
+String.raw`\text{Take }a=4,\ b=3:\ (2-\sqrt3)^2=4+3-4\sqrt3=7-4\sqrt3`,
+String.raw`\therefore \sqrt{7-4\sqrt3}=2-\sqrt3`],
+ans:String.raw`\(2-\sqrt3\)`,hint:"Look for a and b with a+b = 7 and ab = 12.",
+mistake:"Writing √7 - √(4√3) or similar. Use (√a - √b)² = a + b - 2√(ab).",flag:null},
+
+{id:"1-23-14",vol:1,marks:"2&3",topic:"surd",
+q:String.raw`Rationalise the denominator of \(\dfrac{\sqrt5}{\sqrt6+\sqrt2}\).`,
+steps:[String.raw`\frac{\sqrt5}{\sqrt6+\sqrt2}=\frac{\sqrt5(\sqrt6-\sqrt2)}{(\sqrt6+\sqrt2)(\sqrt6-\sqrt2)}`,
+String.raw`=\frac{\sqrt5(\sqrt6-\sqrt2)}{6-2}=\frac{\sqrt{30}-\sqrt{10}}{4}`],
+ans:String.raw`\(\dfrac{\sqrt{30}-\sqrt{10}}{4}\)`,hint:"Multiply top and bottom by the conjugate √6 - √2.",
+mistake:"Changing the sign of only one term of the conjugate.",flag:null},
+
+{id:"1-23-15",vol:1,marks:"2&3",topic:"line",
+q:String.raw`Find the equation of the line passing through the points \((1,1)\) and \((-2,3)\).`,
+steps:[String.raw`\text{Slope }m=\frac{3-1}{-2-1}=-\frac23`,
+String.raw`y-1=-\frac23(x-1)\Rightarrow 3y-3=-2x+2\Rightarrow 2x+3y-5=0`],
+ans:String.raw`\(2x+3y-5=0\)`,hint:"Find the slope from the two points, then use point-slope form.",
+mistake:"Using (x2-x1)/(y2-y1) (the reciprocal) for the slope.",flag:null},
+
+{id:"1-23-16",vol:1,marks:"2&3",topic:"line",
+q:String.raw`Show that the lines \(3x+2y+9=0\) and \(12x+8y-15=0\) are parallel.`,
+steps:[String.raw`m_1=-\frac{3}{2},\qquad 12x+8y-15=0\Rightarrow m_2=-\frac{12}{8}=-\frac32`,
+String.raw`m_1=m_2\Rightarrow \text{the lines are parallel.}`],
+ans:String.raw`Both slopes equal \(-\tfrac32\), so the lines are parallel.`,
+hint:"Compare slopes, or check that the coefficients of x and y are in the same ratio.",
+mistake:"Concluding parallel from equal coefficients of x alone.",flag:null},
+
+{id:"1-23-17",vol:1,marks:"2&3",topic:"line",
+q:String.raw`Find the equation of the line through \((1,2)\) which is (i) parallel and (ii) perpendicular to the line \(3x+4y=7\).`,
+steps:[String.raw`\text{(i) Parallel: } 3x+4y=k.\ \text{Through }(1,2):\ 3+8=11\Rightarrow 3x+4y=11`,
+String.raw`\text{(ii) Perpendicular: } 4x-3y=k.\ \text{Through }(1,2):\ 4-6=-2\Rightarrow 4x-3y=-2`],
+ans:String.raw`(i) \(3x+4y-11=0\);  (ii) \(4x-3y+2=0\).`,
+hint:"Parallel lines share the same x and y coefficients. Perpendicular lines swap them and change one sign.",
+mistake:"Using the slope of the given line directly for the perpendicular line instead of its negative reciprocal.",flag:null},
+
+{id:"1-23-18",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`If \((n+2)P_2=42\times nP_2\), find \(n\).`,
+steps:[String.raw`\text{As typed, the equation is }(n+2)(n+1)=42\,n(n-1)\iff 41n^2-45n-2=0`,
+String.raw`\text{No integer root: at }n=5,\ 41(25)-225-2=798\neq 0.`,
+String.raw`\text{Printed working: cancel }n(n-1)\text{ to get }(n+2)(n+1)=42=7\times 6\Rightarrow n=5`],
+ans:String.raw`Printed answer: \(n=5\). This does not satisfy the equation as typed (see flag).`,
+hint:"Write both permutations explicitly and check the result by substitution.",
+mistake:"Cancelling nP_2 from both sides when the left side is not written with the same factor.",
+flag:{type:"question-error",printed:String.raw`Printed answer: \(n=5\), obtained by cancelling \(n(n-1)\).`,correct:String.raw`For the printed equation as typed, substitution gives \(7P_2=42\) but \(42\times 5P_2=840\), so \(n=5\) is not a solution. The printed working only works if the right side is 42 times 1, not \(nP_2\).`,why:String.raw`The question text and the working do not match. Check the intended equation with the source before relying on n = 5.`}},
+
+{id:"1-23-19",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`If \(10P_r=7P_{r+2}\), find \(r\).`,
+steps:[String.raw`\frac{10!}{(10-r)!}=\frac{7!}{(5-r)!}\ \Rightarrow\ \frac{10!}{7!}=\frac{(10-r)!}{(5-r)!}`,
+String.raw`8\cdot 9\cdot 10=720=(10-r)(9-r)(8-r)(7-r)(6-r)=6\cdot 5\cdot 4\cdot 3\cdot 2`,
+String.raw`10-r=6\Rightarrow r=4`],
+ans:String.raw`\(r=4\)`,hint:"Write both permutations with factorials, then cancel down to the same number of factors.",
+mistake:"Matching 10 - r with 6 without checking that the other four factors also match (they do here, 9-4=5, etc.).",flag:null},
+
+{id:"1-23-20",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`If \((n-1)P_3 : nP_4 = 1 : 10\), find \(n\).`,
+steps:[String.raw`\frac{(n-1)(n-2)(n-3)}{n(n-1)(n-2)(n-3)}=\frac{1}{10}\Rightarrow \frac1n=\frac1{10}\Rightarrow n=10`],
+ans:String.raw`\(n=10\)`,hint:"Divide the two permutations; most factors cancel.",
+mistake:"Not cancelling (n-1)(n-2)(n-3) from numerator and denominator.",flag:null},
+
+{id:"1-23-21",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`If \(nC_4=495\), find \(n\).`,
+steps:[String.raw`\frac{n(n-1)(n-2)(n-3)}{24}=495\Rightarrow n(n-1)(n-2)(n-3)=11880=12\cdot 11\cdot 10\cdot 9`,
+String.raw`n=12`],
+ans:String.raw`\(n=12\)`,hint:"Multiply by 4! = 24, then match with 12 × 11 × 10 × 9.",
+mistake:"Forgetting to multiply by 4! = 24 when clearing the denominator.",flag:null},
+
+{id:"1-23-22",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`If \(nP_r=11880\) and \(nC_r=495\), find \(n\) and \(r\).`,
+steps:[String.raw`\frac{nP_r}{nC_r}=r!\Rightarrow r!=\frac{11880}{495}=24=4!\Rightarrow r=4`,
+String.raw`nC_4=495\Rightarrow n=12`],
+ans:String.raw`\(n=12,\ r=4\).`,hint:"nP_r / nC_r = r!.",
+mistake:"Dividing the wrong way: nP_r / nC_r = r!, not nC_r / nP_r.",flag:null},
+
+{id:"1-23-23",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`If \(nC_{12}=nC_9\), find \({}^{21}C_n\).`,
+steps:[String.raw`nC_{12}=nC_9\Rightarrow n=12+9=21`,
+String.raw`{}^{21}C_n={}^{21}C_{21}=1`],
+ans:String.raw`\(1\)`,hint:"If nC_a = nC_b then a + b = n, or a = b.",
+mistake:"Concluding n = 12 or n = 9 instead of n = 21.",flag:null},
+
+{id:"1-23-24",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`If \(nP_r=720\) and \(nC_r=120\), find \(n\) and \(r\).`,
+steps:[String.raw`r!=\frac{720}{120}=6\Rightarrow r=3`,
+String.raw`nP_3=n(n-1)(n-2)=720=10\cdot 9\cdot 8\Rightarrow n=10`],
+ans:String.raw`\(n=10,\ r=3\).`,hint:"Divide nP_r by nC_r to find r!, then solve for n.",
+mistake:"Taking r = 6 from r! = 6 instead of r = 3.",flag:null}
+);
+// Volume I - Easy 2 and 3 mark questions (Q25-Q27)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"1-23-25",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`Show that \({}^{15}C_3+2\times{}^{15}C_4+{}^{15}C_5={}^{17}C_5\).`,
+steps:[String.raw`\text{Pascal: } {}^nC_r+{}^nC_{r-1}={}^{n+1}C_r`,
+String.raw`{}^{15}C_4+{}^{15}C_5={}^{16}C_5;\qquad {}^{15}C_3+{}^{15}C_4={}^{16}C_4`,
+String.raw`\text{LHS}=({}^{15}C_3+{}^{15}C_4)+({}^{15}C_4+{}^{15}C_5)={}^{16}C_4+{}^{16}C_5={}^{17}C_5`,
+String.raw`\text{Check: }455+2(1365)+3003=6188={}^{17}C_5`],
+ans:String.raw`Shown: both sides equal \({}^{17}C_5=6188\).`,
+hint:"Split the 2 × 15C4 into two terms and pair them with the neighbours using Pascal's rule.",
+mistake:"Applying Pascal's identity to the wrong pair, or forgetting that the middle term appears twice.",flag:null},
+
+{id:"1-23-26",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`How many chords can be drawn through \(20\) points on a circle?`,
+steps:[String.raw`\text{A chord is determined by 2 points, and the order does not matter.}`,
+String.raw`{}^{20}C_2=\frac{20\cdot 19}{2}=190`],
+ans:String.raw`\(190\) chords.`,hint:"Choosing 2 points gives one chord. Order does not matter.",
+mistake:"Using 20P2 = 380, which counts each chord twice.",flag:null},
+
+{id:"1-23-27",vol:1,marks:"2&3",topic:"pnc",
+q:String.raw`How many triangles can be formed by joining \(15\) points in a plane, where no three points are collinear?`,
+steps:[String.raw`\text{A triangle needs 3 points, and no three are collinear, so every choice of 3 points forms a triangle.}`,
+String.raw`{}^{15}C_3=\frac{15\cdot 14\cdot 13}{6}=455`],
+ans:String.raw`\(455\) triangles.`,hint:"Choose 3 points; order does not matter.",
+mistake:"Using 15P3 = 2730, which counts the same triangle 6 times.",flag:null}
+);
+// Volume II - Easy 5-mark questions (Q1-Q11)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"2-5-01",vol:2,marks:5,topic:"symm",
+q:String.raw`Express the matrix \(A=\begin{pmatrix}1&3&5\\-6&8&3\\-4&6&5\end{pmatrix}\) as the sum of a symmetric and a skew-symmetric matrix.`,
+steps:[String.raw`A^T=\begin{pmatrix}1&-6&-4\\3&8&6\\5&3&5\end{pmatrix},\quad A+A^T=\begin{pmatrix}2&-3&1\\-3&16&9\\1&9&10\end{pmatrix},\quad A-A^T=\begin{pmatrix}0&9&9\\-9&0&-3\\-9&3&0\end{pmatrix}`,
+String.raw`A=\underbrace{\tfrac12(A+A^T)}_{\text{symmetric}}+\underbrace{\tfrac12(A-A^T)}_{\text{skew-symmetric}}`,
+String.raw`A=\begin{pmatrix}1&-\frac32&\frac12\\-\frac32&8&\frac92\\\frac12&\frac92&5\end{pmatrix}+\begin{pmatrix}0&\frac92&\frac92\\-\frac92&0&-\frac32\\-\frac92&\frac32&0\end{pmatrix}`],
+ans:String.raw`\(A=P+Q\), where \(P=\tfrac12(A+A^T)\) is symmetric and \(Q=\tfrac12(A-A^T)\) is skew-symmetric.`,
+hint:"Symmetric part = (A + Aᵀ)/2. Skew part = (A − Aᵀ)/2.",
+mistake:"Forgetting the factor 1/2 on each part, so the two parts add up to 2A.",flag:null},
+
+{id:"2-5-02",vol:2,marks:5,topic:"symm",
+q:String.raw`Express the matrix \(A=\begin{pmatrix}3&3&-1\\-2&-2&1\\-4&-5&2\end{pmatrix}\) as the sum of a symmetric and a skew-symmetric matrix.`,
+steps:[String.raw`A^T=\begin{pmatrix}3&-2&-4\\3&-2&-5\\-1&1&2\end{pmatrix},\quad A+A^T=\begin{pmatrix}6&1&-5\\1&-4&-4\\-5&-4&4\end{pmatrix},\quad A-A^T=\begin{pmatrix}0&5&3\\-5&0&6\\-3&-6&0\end{pmatrix}`,
+String.raw`A=\begin{pmatrix}3&\frac12&-\frac52\\\frac12&-2&-2\\-\frac52&-2&2\end{pmatrix}+\begin{pmatrix}0&\frac52&\frac32\\-\frac52&0&3\\-\frac32&-3&0\end{pmatrix}`],
+ans:String.raw`\(A=\begin{pmatrix}3&\frac12&-\frac52\\\frac12&-2&-2\\-\frac52&-2&2\end{pmatrix}+\begin{pmatrix}0&\frac52&\frac32\\-\frac52&0&3\\-\frac32&-3&0\end{pmatrix}\).`,
+hint:"Build Aᵀ by swapping rows and columns, then add and subtract.",
+mistake:"Mis-copying an entry of Aᵀ. Check that the (i,j) entry of Aᵀ is the (j,i) entry of A.",flag:null},
+
+{id:"2-5-03",vol:2,marks:5,topic:"det",
+q:String.raw`Prove that \(\begin{vmatrix}1+a&1&1\\1&1+b&1\\1&1&1+c\end{vmatrix}=abc\left(1+\frac1a+\frac1b+\frac1c\right)\).`,
+steps:[String.raw`\text{Write the matrix as }J+\text{diag}(a,b,c),\ \text{where }J\text{ is the all-ones matrix. Expanding gives}\ \det=abc+ab+bc+ca`,
+String.raw`abc\left(1+\frac1a+\frac1b+\frac1c\right)=abc+bc+ca+ab`,
+String.raw`\therefore \det=abc\left(1+\frac1a+\frac1b+\frac1c\right)`],
+ans:String.raw`Proved: the determinant equals \(abc\left(1+\frac1a+\frac1b+\frac1c\right)\).`,
+hint:"Expand the determinant and collect the terms; then factor out abc.",
+mistake:"Keeping extra terms such as a + b + c + 1 from a careless expansion.",flag:null},
+
+{id:"2-5-04",vol:2,marks:5,topic:"det",
+q:String.raw`If \(a,b,c\) are all positive and are the \(p\)th, \(q\)th and \(r\)th terms of a G.P., show that \(\begin{vmatrix}\log a&p&1\\\log b&q&1\\\log c&r&1\end{vmatrix}=0\).`,
+steps:[String.raw`t_n=AR^{n-1}\Rightarrow \log a=\log A+(p-1)\log R,\quad \log b=\log A+(q-1)\log R,\quad \log c=\log A+(r-1)\log R`,
+String.raw`\text{First column}=\log A\,(1,1,1)^T+\log R\,(p-1,\,q-1,\,r-1)^T`,
+String.raw`\text{Since }(p-1,q-1,r-1)^T=(p,q,r)^T-(1,1,1)^T,\ \text{the first column is a combination of the other two columns.}`,
+String.raw`\therefore \det=0`],
+ans:String.raw`Shown: the determinant is \(0\).`,
+hint:"Write each log as log A + (index − 1) log R, then look for a column that is a combination of the others.",
+mistake:"Expanding the determinant directly without spotting the linear dependence of the columns.",flag:null},
+
+{id:"2-5-05",vol:2,marks:5,topic:"det",
+q:String.raw`If \(a,b,c\) are the \(p\)th, \(q\)th and \(r\)th terms of an A.P., find the value of \(\begin{vmatrix}a&b&c\\p&q&r\\1&1&1\end{vmatrix}\).`,
+steps:[String.raw`t_n=A+(n-1)d\Rightarrow a=A+(p-1)d,\quad b=A+(q-1)d,\quad c=A+(r-1)d`,
+String.raw`\text{First column}=A\,(1,1,1)^T+d\,(p-1,q-1,r-1)^T=A\,\text{col}_3+d\,(\text{col}_2-\text{col}_3)`,
+String.raw`\therefore\det=0`],
+ans:String.raw`\(0\).`,
+hint:"Same idea as the G.P. question, with a linear sequence.",
+mistake:"Thinking the answer depends on d or A. The column dependence makes it always zero.",
+flag:{type:"note",printed:String.raw`The working uses the transpose of the question matrix, with rows \(a\ p\ 1\), \(b\ q\ 1\), \(c\ r\ 1\).`,correct:String.raw`The determinant of a matrix equals that of its transpose, so the value 0 is the same.`,why:String.raw`Only the layout differs. No correction is needed.`}},
+
+{id:"2-5-06",vol:2,marks:5,topic:"logdet",
+q:String.raw`Find the value of \(\begin{vmatrix}1&\log_xy&\log_xz\\\log_yx&1&\log_yz\\\log_zx&\log_zy&1\end{vmatrix}\), if \(x,y,z\neq 1\).`,
+steps:[String.raw`\text{Let }a=\log_xy,\ b=\log_yz.\ \text{Then }\log_xz=ab,\ \log_yx=\tfrac1a,\ \log_zx=\tfrac{1}{ab},\ \log_zy=\tfrac1b`,
+String.raw`\text{Matrix}=\begin{pmatrix}1&a&ab\\\frac1a&1&b\\\frac1{ab}&\frac1b&1\end{pmatrix}`,
+String.raw`\text{Row 2}=\tfrac1a\,(1,\ a,\ ab),\qquad \text{Row 3}=\tfrac1{ab}\,(1,\ a,\ ab)`,
+String.raw`\text{Rows are proportional}\Rightarrow \det=0`],
+ans:String.raw`\(0\).`,hint:"Use the change-of-base rules: log_x y · log_y x = 1 and log_x z = log_x y · log_y z.",
+mistake:"Expanding without first using the change-of-base identities. The rows then look unrelated.",flag:null},
+
+{id:"2-5-07",vol:2,marks:5,topic:"det",
+q:String.raw`Using the factor theorem, show that \(\begin{vmatrix}1&x&x^2\\1&y&y^2\\1&z&z^2\end{vmatrix}=(x-y)(y-z)(z-x)\).`,
+steps:[String.raw`\text{If }x=y\text{ then two rows are equal, so }\Delta=0\Rightarrow (x-y)\text{ is a factor. Similarly }(y-z),\ (z-x).`,
+String.raw`\text{Degree of }\Delta=3\Rightarrow \Delta=k(x-y)(y-z)(z-x)`,
+String.raw`\text{Put }x=2,y=1,z=0:\ \Delta=\begin{vmatrix}1&2&4\\1&1&1\\1&0&0\end{vmatrix}=1\cdot(2\cdot 1-4\cdot 1)=-2,\ \ k(1)(1)(-2)=-2k\Rightarrow k=1`,
+String.raw`\therefore\ \Delta=(x-y)(y-z)(z-x)`],
+ans:String.raw`Shown: \(\Delta=(x-y)(y-z)(z-x)\) with \(k=1\).`,
+hint:"Use the factor theorem: setting two variables equal makes two rows equal. Then fix k by substituting numbers.",
+mistake:"Mis-placing the entries when substituting x=2, y=1, z=0 into the rows.",flag:null},
+
+{id:"2-5-08",vol:2,marks:5,topic:"det",
+q:String.raw`Using the factor theorem, show that \(\begin{vmatrix}1&1&1\\x^2&y^2&z^2\\x^3&y^3&z^3\end{vmatrix}=(x-y)(y-z)(z-x)(xy+yz+zx)\).`,
+steps:[String.raw`\text{If }x=y\text{ then two columns are equal, so }\Delta=0\Rightarrow (x-y)\text{ is a factor. Similarly }(y-z),\ (z-x).`,
+String.raw`\text{Degree of }\Delta=5\Rightarrow \Delta=(x-y)(y-z)(z-x)\,[k(x^2+y^2+z^2)+l(xy+yz+zx)]`,
+String.raw`\text{Compare coefficients (e.g. put }x=0,\ y=1,\ z=2):\ \text{this gives }k=0,\ l=1`,
+String.raw`\therefore\ \Delta=(x-y)(y-z)(z-x)(xy+yz+zx)`],
+ans:String.raw`Shown: \(\Delta=(x-y)(y-z)(z-x)(xy+yz+zx)\).`,
+hint:"The degree of the determinant tells you the degree of the bracket to find.",
+mistake:"Taking the bracket as k(x²+y²+z²) only. The cross terms are needed too.",flag:null},
+
+{id:"2-5-09",vol:2,marks:5,topic:"det",
+q:String.raw`Using the factor theorem, show that \(\begin{vmatrix}b+c&a&a^2\\c+a&b&b^2\\a+b&c&c^2\end{vmatrix}=(a+b+c)(a-b)(b-c)(c-a)\).`,
+steps:[String.raw`\text{If }a=b\text{ then two rows are equal }\Rightarrow \Delta=0\Rightarrow (a-b)\text{ is a factor; similarly }(b-c),\ (c-a)`,
+String.raw`\text{Degree}=4\text{ and }(a+b+c)\text{ also vanishes when }a+b+c=0\Rightarrow \Delta=k(a+b+c)(a-b)(b-c)(c-a)`,
+String.raw`\text{Put }a=0,\ b=1,\ c=2:\ \Delta=6,\ \text{and }(a+b+c)(a-b)(b-c)(c-a)=3(-1)(-1)(2)=6\Rightarrow k=1`],
+ans:String.raw`Shown with \(k=1\).`,hint:"Find the degree, then fix the constant with simple numbers.",
+mistake:"Choosing numbers that make a factor zero, which hides the value of k.",flag:null},
+
+{id:"2-5-10",vol:2,marks:5,topic:"det",
+q:String.raw`Show that \(\begin{vmatrix}0&c&b\\c&0&a\\b&a&0\end{vmatrix}^{2}=\begin{vmatrix}b^2+c^2&ab&ac\\ab&c^2+a^2&bc\\ac&bc&a^2+b^2\end{vmatrix}\).`,
+steps:[String.raw`\text{Let }M=\begin{pmatrix}0&c&b\\c&0&a\\b&a&0\end{pmatrix}.\ \text{Then }\det(M)^2=\det(M^2)`,
+String.raw`M^2=\begin{pmatrix}b^2+c^2&ab&ac\\ab&c^2+a^2&bc\\ac&bc&a^2+b^2\end{pmatrix}`,
+String.raw`\text{Entry by entry: }(M^2)_{11}=c^2+b^2,\ (M^2)_{12}=ba,\ (M^2)_{13}=ac,\ (M^2)_{23}=bc,\ \text{and so on}.`,
+String.raw`\therefore\ \det(M)^2=\det(M^2)`],
+ans:String.raw`Shown: LHS \(=\det(M)^2=\det(M^2)=\) RHS.`,
+hint:"Multiply M by itself, then use det(M)² = det(M²).",
+mistake:"Squaring the determinant entry-by-entry, which is not the same as squaring the matrix.",flag:null},
+
+{id:"2-5-11",vol:2,marks:5,topic:"logdet",
+q:String.raw`Find the value of the product \(\begin{vmatrix}\log_3 64&\log_4 3\\\log_3 8&\log_4 9\end{vmatrix}\times\begin{vmatrix}\log_2 3&\log_8 3\\\log_3 4&\log_4 3\end{vmatrix}\).`,
+steps:[String.raw`\text{First determinant: } \log_3 64\cdot\log_4 9-\log_4 3\cdot\log_3 8=6-\tfrac32=\tfrac92`,
+String.raw`\text{Second determinant: } \log_2 3\cdot\log_4 3-\log_8 3\cdot\log_3 4=\tfrac12(\log_2 3)^2-\tfrac23`,
+String.raw`\text{Printed working gives }2-\tfrac23=\tfrac43\text{ by pairing }\log_2 3\text{ with }\log_3 4\text{, which is the wrong pairing.}`,
+String.raw`\text{Correct product}=\tfrac92\left(\tfrac12(\log_2 3)^2-\tfrac23\right)=\tfrac94(\log_2 3)^2-3\approx 2.652`],
+ans:String.raw`\(\dfrac94(\log_2 3)^2-3\approx 2.652\). The printed answer \(6\) is not correct.`,
+hint:"Multiply the two determinants separately. Use log_a b · log_b a = 1 and log_{a^k} b = (1/k) log_a b.",
+mistake:"Pairing the wrong entries in the second determinant. The determinant is ad - bc with a = log₂3, d = log₄3.",
+flag:{type:"printed-error",printed:String.raw`Printed product: \(\dfrac92\times\dfrac43=6\).`,correct:String.raw`\(\dfrac94(\log_2 3)^2-3\approx 2.652\). Numerically: the first determinant is \(4.5\) and the second is \(\approx 0.5893\).`,why:String.raw`The printed working pairs \(\log_2 3\) with \(\log_3 4\) (their product is 2) in the wrong place. The correct determinant has \(\log_2 3\cdot\log_4 3\) and \(\log_8 3\cdot\log_3 4\).`}}
+);
+// Volume II - Easy 5-mark questions (Q12-Q24)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"2-5-12",vol:2,marks:5,topic:"vec",
+q:String.raw`If the point \(P\) divides the line segment \(AB\) internally in the ratio \(m:n\), and \(\vec a,\vec b\) are the position vectors of \(A\) and \(B\), prove that \(\vec{OP}=\dfrac{m\vec b+n\vec a}{m+n}\).`,
+steps:[String.raw`\frac{AP}{PB}=\frac mn\Rightarrow n\,\vec{AP}=m\,\vec{PB}`,
+String.raw`n(\vec{OP}-\vec{OA})=m(\vec{OB}-\vec{OP})`,
+String.raw`(m+n)\vec{OP}=m\vec b+n\vec a\Rightarrow \vec{OP}=\frac{m\vec b+n\vec a}{m+n}`],
+ans:String.raw`Proved: \(\vec{OP}=\dfrac{m\vec b+n\vec a}{m+n}\).`,
+hint:"Write AP:PB = m:n as n·AP = m·PB, then express each vector through O.",
+mistake:"Swapping m and n with a and b. The vector nearer to B carries the weight m.",flag:null},
+
+{id:"2-5-13",vol:2,marks:5,topic:"vec",
+q:String.raw`The medians of a triangle are concurrent. Prove this by the vector method.`,
+steps:[String.raw`\text{Position vectors: }\vec{OA}=\vec a,\ \vec{OB}=\vec b,\ \vec{OC}=\vec c.\ \text{Midpoints: }\vec{OD}=\tfrac{\vec b+\vec c}{2},\ \vec{OE}=\tfrac{\vec c+\vec a}{2},\ \vec{OF}=\tfrac{\vec a+\vec b}{2}`,
+String.raw`\text{The point }G_1\text{ dividing AD in ratio }2{:}1:\ \vec{OG_1}=\frac{\vec a+\vec b+\vec c}{3}`,
+String.raw`\text{By symmetry }\vec{OG_2}=\vec{OG_3}=\frac{\vec a+\vec b+\vec c}{3}\Rightarrow G_1=G_2=G_3`],
+ans:String.raw`Proved: all three medians meet at the centroid \(\vec{OG}=\dfrac{\vec a+\vec b+\vec c}{3}\).`,
+hint:"Find the point that divides each median in ratio 2:1 and show it is the same point.",
+mistake:"Checking only one median and claiming the result for all three.",flag:null},
+
+{id:"2-5-14",vol:2,marks:5,topic:"vec",
+q:String.raw`If \(ABCD\) is a quadrilateral and \(E\), \(F\) are the midpoints of \(AC\) and \(BD\), prove that \(\vec{AB}+\vec{AD}+\vec{CB}+\vec{CD}=4\vec{EF}\).`,
+steps:[String.raw`\vec{AB}=\vec{AE}+\vec{EF}+\vec{FB},\quad \vec{AD}=\vec{AE}+\vec{EF}+\vec{FD}`,
+String.raw`\vec{CB}=\vec{CE}+\vec{EF}+\vec{FB},\quad \vec{CD}=\vec{CE}+\vec{EF}+\vec{FD}`,
+String.raw`\text{Sum}=2(\vec{AE}+\vec{CE})+4\vec{EF}+2(\vec{FB}+\vec{FD})=4\vec{EF}`,
+String.raw`\text{since }\vec{AE}+\vec{CE}=0\text{ and }\vec{FB}+\vec{FD}=0\text{ (E, F are midpoints).}`],
+ans:String.raw`Proved: \(\vec{AB}+\vec{AD}+\vec{CB}+\vec{CD}=4\vec{EF}\).`,
+hint:"Split each vector through E and F, then use the midpoint property.",
+mistake:"Forgetting that AE + CE = 0 because E is the midpoint of AC.",flag:null},
+
+{id:"2-5-15",vol:2,marks:5,topic:"vec",
+q:String.raw`Show that the points \(A(1,1,1)\), \(B(1,2,3)\) and \(C(2,-1,1)\) are the vertices of an isosceles triangle.`,
+steps:[String.raw`\vec{AB}=\vec{OB}-\vec{OA}=\hat j+2\hat k\Rightarrow |\vec{AB}|=\sqrt5`,
+String.raw`\vec{BC}=\hat i-3\hat j-2\hat k\Rightarrow |\vec{BC}|=\sqrt{14}`,
+String.raw`\vec{CA}=-\hat i+2\hat j\Rightarrow |\vec{CA}|=\sqrt5`,
+String.raw`|\vec{AB}|=|\vec{CA}|=\sqrt5\Rightarrow \text{isosceles triangle}`],
+ans:String.raw`Isosceles, since \(|\vec{AB}|=|\vec{CA}|=\sqrt5\).`,
+hint:"Find the three side vectors and compare their magnitudes.",
+mistake:"Miscalculating a side vector (for example, taking AB = (0,1,2) with a wrong component).",flag:null},
+
+{id:"2-5-16",vol:2,marks:5,topic:"vec",
+q:String.raw`Prove that the points whose position vectors are \(2\hat i+4\hat j+3\hat k\), \(4\hat i+\hat j+9\hat k\) and \(10\hat i-\hat j+6\hat k\) form a right-angled triangle.`,
+steps:[String.raw`\vec{AB}=2\hat i-3\hat j+6\hat k\Rightarrow |\vec{AB}|=7`,
+String.raw`\vec{BC}=6\hat i-2\hat j-3\hat k\Rightarrow |\vec{BC}|=7`,
+String.raw`\vec{CA}=-8\hat i+5\hat j-3\hat k\Rightarrow |\vec{CA}|=\sqrt{98}`,
+String.raw`AB^2+BC^2=49+49=98=CA^2\Rightarrow \text{right angle at }B`],
+ans:String.raw`Right-angled at \(B\), since \(AB^2+BC^2=CA^2\).`,
+hint:"Compute the three side lengths squared and test Pythagoras.",
+mistake:"Checking the wrong pair of sides for the right angle.",flag:null},
+
+{id:"2-5-17",vol:2,marks:5,topic:"vec",
+q:String.raw`Show that the vectors \(5\hat i+6\hat j+7\hat k\), \(7\hat i-8\hat j+9\hat k\), \(3\hat i+20\hat j+5\hat k\) are coplanar.`,
+steps:[String.raw`\text{Write }\vec a=s\vec b+t\vec c:\quad 5\hat i+6\hat j+7\hat k=s(7\hat i-8\hat j+9\hat k)+t(3\hat i+20\hat j+5\hat k)`,
+String.raw`5=7s+3t,\qquad 6=-8s+20t,\qquad 7=9s+5t`,
+String.raw`\text{Solve: }s=t=\tfrac12\text{ satisfies all three equations.}`,
+String.raw`\therefore\ \text{the vectors are coplanar.}`],
+ans:String.raw`Coplanar, since \(\vec a=\tfrac12\vec b+\tfrac12\vec c\).`,
+hint:"Express one vector as a combination of the other two and check all three components.",
+mistake:"Solving only two of the three equations and not checking the third.",flag:null},
+
+{id:"2-5-18",vol:2,marks:5,topic:"vec",
+q:String.raw`Show that the points with position vectors \(4\hat i+5\hat j+\hat k\), \(-\hat j-\hat k\), \(3\hat i+9\hat j+4\hat k\) and \(-4\hat i+4\hat j+4\hat k\) are coplanar.`,
+steps:[String.raw`\vec{AB}=-4\hat i-6\hat j-2\hat k,\quad \vec{BC}=3\hat i+10\hat j+5\hat k,\quad \vec{CD}=-7\hat i-5\hat j`,
+String.raw`\vec{AB}=s\,\vec{BC}+t\,\vec{CD}:\quad -4=3s-7t,\ -6=10s-5t,\ -2=5s`,
+String.raw`s=-\tfrac25,\quad \text{then }-4=-\tfrac65-7t\Rightarrow t=\tfrac25;\ \text{check: }10(-\tfrac25)-5(\tfrac25)=-6`,
+String.raw`\therefore\ \text{coplanar with }s=-\tfrac25,\ t=\tfrac25`],
+ans:String.raw`Coplanar, with \(s=-\tfrac25,\ t=\tfrac25\).`,
+hint:"Build two side vectors from one point and write the third side as their combination.",
+mistake:"Using the wrong point for A or D when forming the side vectors.",flag:null},
+
+{id:"2-5-19",vol:2,marks:5,topic:"lim",
+q:String.raw`Prove that \(\displaystyle\lim_{x\to a}\dfrac{x^n-a^n}{x-a}=na^{n-1}\).`,
+steps:[String.raw`x^n-a^n=(x-a)\left(x^{n-1}+x^{n-2}a+\cdots+a^{n-1}\right)`,
+String.raw`\lim_{x\to a}\frac{x^n-a^n}{x-a}=\lim_{x\to a}\left(x^{n-1}+x^{n-2}a+\cdots+a^{n-1}\right)`,
+String.raw`=a^{n-1}+a^{n-1}+\cdots+a^{n-1}\ (n\text{ terms})=na^{n-1}`],
+ans:String.raw`Proved: the limit is \(na^{n-1}\).`,
+hint:"Factorise x^n - a^n, cancel (x - a), then let x → a.",
+mistake:"Writing the limit as x→0. The working uses x→a, which is the correct limit point.",
+flag:{type:"question-typo",printed:String.raw`The question text shows \(\lim_{x\to 0}\).`,correct:String.raw`\(\lim_{x\to a}\), as the working uses.`,why:String.raw`At x=0 the expression is not the defined derivative of x^n at a. The working is for x→a.`}},
+
+{id:"2-5-20",vol:2,marks:5,topic:"trlim",
+q:String.raw`Prove that \(\displaystyle\lim_{\theta\to 0}\dfrac{\sin\theta}{\theta}=1\), using the area property of a circle.`,
+steps:[String.raw`\text{Area of triangle }\tfrac12\tan\theta\ \ge\ \text{area of sector }\tfrac12\theta\ \ge\ \text{area of triangle }\tfrac12\sin\theta`,
+String.raw`\text{Divide by }\tfrac12\sin\theta>0:\quad \frac{1}{\cos\theta}\ge\frac{\theta}{\sin\theta}\ge 1`,
+String.raw`\text{So }\cos\theta\le\frac{\sin\theta}{\theta}\le 1.\ \text{As }\theta\to 0,\ \cos\theta\to 1.\ \text{By squeeze, }\lim\frac{\sin\theta}{\theta}=1`],
+ans:String.raw`Proved: \(\displaystyle\lim_{\theta\to0}\frac{\sin\theta}{\theta}=1\).`,
+hint:"Compare the areas of the triangle, sector and outer triangle, then use the squeeze theorem.",
+mistake:"Dividing the inequality by the wrong quantity, which reverses the signs.",flag:null},
+
+{id:"2-5-21",vol:2,marks:5,topic:"diff",
+q:String.raw`If \(x=a(\theta+\sin\theta)\) and \(y=a(1-\cos\theta)\), show that \(y''=\dfrac1a\) when \(\theta=\dfrac{\pi}{2}\).`,
+steps:[String.raw`\frac{dx}{d\theta}=a(1+\cos\theta),\qquad \frac{dy}{d\theta}=a\sin\theta`,
+String.raw`y'=\frac{dy}{dx}=\frac{\sin\theta}{1+\cos\theta}=\tan\frac\theta2`,
+String.raw`y''=\frac{d}{d\theta}\left(\tan\frac\theta2\right)\cdot\frac{d\theta}{dx}=\frac12\sec^2\frac\theta2\cdot\frac{1}{2a\cos^2\frac\theta2}=\frac{1}{4a}\sec^4\frac\theta2`,
+String.raw`\theta=\tfrac\pi2:\ \sec^4\tfrac\pi4=4\Rightarrow y''=\frac{4}{4a}=\frac1a`],
+ans:String.raw`Shown: \(y''=\dfrac1a\) at \(\theta=\dfrac\pi2\).`,
+hint:"Use the parametric rule dy/dx = (dy/dθ)/(dx/dθ), then differentiate again with respect to θ and divide by dx/dθ.",
+mistake:"Differentiating dy/dx with respect to x directly, instead of using dθ/dx = 1/(dx/dθ).",flag:null},
+
+{id:"2-5-22",vol:2,marks:5,topic:"diff",
+q:String.raw`If \(y=e^{\tan^{-1}x}\), show that \((1-x^2)y_2+(2x-1)y_1=0\).`,
+steps:[String.raw`y_1=e^{\tan^{-1}x}\cdot\frac{1}{1+x^2}\Rightarrow (1+x^2)y_1=y`,
+String.raw`\text{Differentiate again:}\ (1+x^2)y_2+2xy_1=y_1`,
+String.raw`\therefore (1+x^2)y_2+(2x-1)y_1=0`],
+ans:String.raw`The correct identity is \((1+x^2)y_2+(2x-1)y_1=0\). The printed statement with \((1-x^2)\) is wrong (see flag).`,
+hint:"Differentiate (1+x²)y₁ = y, and remember the chain rule on e^{tan⁻¹x}.",
+mistake:"Changing 1 + x² to 1 - x² at the last step to match the statement.",
+flag:{type:"printed-error",printed:String.raw`The question states \((1-x^2)y_2+(2x-1)y_1=0\), and the printed working changes the sign at the last step.`,correct:String.raw`\((1+x^2)y_2+(2x-1)y_1=0\), which is what the working gives before the sign change.`,why:String.raw`Differentiating \((1+x^2)y_1=y\) gives \((1+x^2)y_2+2xy_1=y_1\). The printed sign change is an error.`}},
+
+{id:"2-5-23",vol:2,marks:5,topic:"diff",
+q:String.raw`If \(y=\dfrac{\sin^{-1}x}{\sqrt{1-x^2}}\), show that \((1-x^2)y_2-3xy_1-y=0\).`,
+steps:[String.raw`y\sqrt{1-x^2}=\sin^{-1}x\Rightarrow y^2(1-x^2)=(\sin^{-1}x)^2`,
+String.raw`\text{Differentiate: }2yy_1(1-x^2)-2xy^2=\frac{2\sin^{-1}x}{\sqrt{1-x^2}}=2y`,
+String.raw`\text{Divide by }2y:\ y_1(1-x^2)-xy=1`,
+String.raw`\text{Differentiate again: }y_2(1-x^2)-2xy_1-(y+xy_1)=0\Rightarrow (1-x^2)y_2-3xy_1-y=0`],
+ans:String.raw`Shown: \((1-x^2)y_2-3xy_1-y=0\).`,
+hint:"Remove the square root by squaring, differentiate, and divide by a common factor.",
+mistake:"Forgetting the product rule on y²(1-x²) when differentiating.",flag:null},
+
+{id:"2-5-24",vol:2,marks:5,topic:"diff",
+q:String.raw`If \(y=(\cos^{-1}x)^2\), show that \((1-x^2)\dfrac{d^2y}{dx^2}-x\dfrac{dy}{dx}-2=0\). Also find \(y_2\) when \(x=0\).`,
+steps:[String.raw`y_1=-\frac{2\cos^{-1}x}{\sqrt{1-x^2}}\Rightarrow y_1\sqrt{1-x^2}=-2\cos^{-1}x`,
+String.raw`\text{Square: }y_1^2(1-x^2)=4(\cos^{-1}x)^2=4y`,
+String.raw`\text{Differentiate: }2y_1y_2(1-x^2)-2xy_1^2=4y_1\Rightarrow (1-x^2)y_2-xy_1-2=0`,
+String.raw`\text{At }x=0:\ \cos^{-1}0=\tfrac\pi2,\ y_1=-\pi,\ \text{so }y_2=2+0\cdot y_1=2`],
+ans:String.raw`Shown: \((1-x^2)y_2-xy_1-2=0\). At \(x=0\), \(y_2=2\).`,
+hint:"Square the first-derivative relation, then differentiate and divide by y₁.",
+mistake:"Substituting x=0 into the wrong form and forgetting that the term x·y₁ vanishes there.",flag:null}
+);
+// Volume II - Easy 5-mark questions (Q25-Q30, probability)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"2-5-25",vol:2,marks:5,topic:"prob",
+q:String.raw`State and prove the addition theorem on probability: \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\).`,
+steps:[String.raw`A\cup B=(A\cap\bar B)\cup B\ \text{(disjoint union)}`,
+String.raw`P(A\cup B)=P(A\cap\bar B)+P(B)`,
+String.raw`A=(A\cap\bar B)\cup(A\cap B)\Rightarrow P(A\cap\bar B)=P(A)-P(A\cap B)`,
+String.raw`\therefore P(A\cup B)=P(A)+P(B)-P(A\cap B)`],
+ans:String.raw`Proved: \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\).`,
+hint:"Split A ∪ B into two disjoint parts: A − B and B.",
+mistake:"Adding P(A) and P(B) without removing the overlap P(A∩B).",flag:null},
+
+{id:"2-5-26",vol:2,marks:5,topic:"prob",
+q:String.raw`An anti-aircraft gun can take a maximum of four shots at an enemy plane moving away from it. The probabilities of hitting the plane in the first, second, third and fourth shots are respectively \(0.2,\ 0.4,\ 0.2\) and \(0.1\). Find the probability that the gun hits the plane.`,
+steps:[String.raw`P(\bar H_1)=0.8,\quad P(\bar H_2)=0.6,\quad P(\bar H_3)=0.8,\quad P(\bar H_4)=0.9`,
+String.raw`P(\text{hit})=1-P(\bar H_1)P(\bar H_2)P(\bar H_3)P(\bar H_4)=1-(0.8)(0.6)(0.8)(0.9)`,
+String.raw`=1-0.3456=0.6544`],
+ans:String.raw`\(0.6544\)`,hint:"It is easier to find the probability of missing every shot and subtract from 1.",
+mistake:"Adding the four probabilities. Shots are not mutually exclusive outcomes of one event.",flag:null},
+
+{id:"2-5-27",vol:2,marks:5,topic:"prob",
+q:String.raw`A problem in mathematics is given to three students whose chances of solving it are \(\tfrac13,\ \tfrac14,\ \tfrac15\). (i) What is the probability that the problem is solved? (ii) What is the probability that exactly one of them will solve it?`,
+steps:[String.raw`P(A)=\tfrac13,\ P(B)=\tfrac14,\ P(C)=\tfrac15;\quad P(\bar A)=\tfrac23,\ P(\bar B)=\tfrac34,\ P(\bar C)=\tfrac45`,
+String.raw`\text{(i) }P(\text{solved})=1-P(\bar A)P(\bar B)P(\bar C)=1-\tfrac23\cdot\tfrac34\cdot\tfrac45=1-\tfrac25=\tfrac35`,
+String.raw`\text{(ii) }P(\text{exactly one})=P(A)P(\bar B)P(\bar C)+P(\bar A)P(B)P(\bar C)+P(\bar A)P(\bar B)P(C)`,
+String.raw`=\tfrac{12}{60}+\tfrac{8}{60}+\tfrac{6}{60}=\tfrac{26}{60}=\tfrac{13}{30}`],
+ans:String.raw`(i) \(\dfrac35\). (ii) \(\dfrac{13}{30}\).`,
+hint:"For (i) use the complement. For (ii) add the three cases where exactly one student succeeds.",
+mistake:"Taking P(solved) = P(A)+P(B)+P(C). That counts overlaps twice.",flag:null},
+
+{id:"2-5-28",vol:2,marks:5,topic:"prob",
+q:String.raw`A factory has two machines I and II. Machine I produces 40% of the items and Machine II produces 60%. Further, 4% of items from Machine I are defective and 5% from Machine II are defective. If an item is drawn at random, find the probability that it is defective.`,
+steps:[String.raw`P(A_1)=0.40,\ P(B\mid A_1)=0.04;\qquad P(A_2)=0.60,\ P(B\mid A_2)=0.05`,
+String.raw`P(B)=P(A_1)P(B\mid A_1)+P(A_2)P(B\mid A_2)=(0.40)(0.04)+(0.60)(0.05)`,
+String.raw`=0.016+0.030=0.046`],
+ans:String.raw`\(0.046\)`,hint:"Use the total probability theorem over the two machines.",
+mistake:"Averaging 4% and 5% directly instead of weighting by 40% and 60%.",flag:null},
+
+{id:"2-5-29",vol:2,marks:5,topic:"prob",
+q:String.raw`Same factory as the previous question (Machine I: 40%, 4% defective; Machine II: 60%, 5% defective). An item is drawn at random and is defective. Find the probability that it was produced by Machine II.`,
+steps:[String.raw`P(A_2\mid B)=\frac{P(A_2)P(B\mid A_2)}{P(A_1)P(B\mid A_1)+P(A_2)P(B\mid A_2)}`,
+String.raw`=\frac{(0.60)(0.05)}{0.046}=\frac{0.03}{0.046}=\frac{30}{46}=\frac{15}{23}`],
+ans:String.raw`\(\dfrac{15}{23}\)`,hint:"Bayes' theorem: the numerator is the joint probability for Machine II, and the denominator is the total defective probability from the previous question.",
+mistake:"Using P(B|A₂) = 0.05 as the answer. The question asks for P(A₂|B).",flag:null},
+
+{id:"2-5-30",vol:2,marks:5,topic:"prob",
+q:String.raw`The chances of \(X\), \(Y\) and \(Z\) becoming managers of a certain company are \(4:2:3\). The probability that a bonus scheme will be introduced if \(X\), \(Y\) and \(Z\) become managers is \(0.3\), \(0.5\) and \(0.4\) respectively. If the bonus scheme has been introduced, what is the probability that \(Z\) was appointed as the manager?`,
+steps:[String.raw`P(A_1)=\tfrac49,\ P(A_2)=\tfrac29,\ P(A_3)=\tfrac39\ \text{(for }X,Y,Z\text{)};\quad P(B\mid A_1)=0.3,\ P(B\mid A_2)=0.5,\ P(B\mid A_3)=0.4`,
+String.raw`P(A_3\mid B)=\frac{P(A_3)P(B\mid A_3)}{\sum_i P(A_i)P(B\mid A_i)}=\frac{\frac39\cdot 0.4}{\frac49(0.3)+\frac29(0.5)+\frac39(0.4)}`,
+String.raw`=\frac{1.2}{1.2+1.0+1.2}=\frac{1.2}{3.4}=\frac{12}{34}=\frac{6}{17}`],
+ans:String.raw`\(\dfrac{12}{34}=\dfrac{6}{17}\)`,hint:"Bayes' theorem with three managers. Multiply each prior by its bonus probability.",
+mistake:"Using the prior P(Z)=3/9 as the answer instead of the posterior.",flag:null}
+);
+// Volume II - Easy 2 and 3 mark questions (Q1-Q12)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"2-23-01",vol:2,marks:"2&3",topic:"matrix",
+q:String.raw`Construct a \(2\times 3\) matrix \(A=[a_{ij}]\) where \(a_{ij}=\dfrac{(i-2j)^2}{2}\).`,
+steps:[String.raw`a_{11}=\frac{(1-2)^2}{2}=\frac12,\quad a_{12}=\frac{(1-4)^2}{2}=\frac92,\quad a_{13}=\frac{(1-6)^2}{2}=\frac{25}{2}`,
+String.raw`a_{21}=\frac{(2-2)^2}{2}=0,\quad a_{22}=\frac{(2-4)^2}{2}=2,\quad a_{23}=\frac{(2-6)^2}{2}=8`,
+String.raw`A=\begin{pmatrix}\frac12&\frac92&\frac{25}{2}\\0&2&8\end{pmatrix}`],
+ans:String.raw`\(A=\begin{pmatrix}\frac12&\frac92&\frac{25}2\\0&2&8\end{pmatrix}\)`,
+hint:"Substitute each pair (i,j) into the formula, one entry at a time.",
+mistake:"Swapping i and j in the formula.",flag:null},
+
+{id:"2-23-02",vol:2,marks:"2&3",topic:"matrix",
+q:String.raw`Construct a \(3\times 4\) matrix \(A=[a_{ij}]\) where \(a_{ij}=\dfrac{|3i-4j|}{4}\).`,
+steps:[String.raw`\text{Row 1: }\tfrac{|3-4|}{4}=\tfrac14,\ \tfrac{|3-8|}{4}=\tfrac54,\ \tfrac{|3-12|}{4}=\tfrac94,\ \tfrac{|3-16|}{4}=\tfrac{13}4`,
+String.raw`\text{Row 2: }\tfrac{|6-4|}{4}=\tfrac24,\ \tfrac{|6-8|}{4}=\tfrac24,\ \tfrac{|6-12|}{4}=\tfrac64,\ \tfrac{|6-16|}{4}=\tfrac{10}4`,
+String.raw`\text{Row 3: }\tfrac{|9-4|}{4}=\tfrac54,\ \tfrac{|9-8|}{4}=\tfrac14,\ \tfrac{|9-12|}{4}=\tfrac34,\ \tfrac{|9-16|}{4}=\tfrac74`,
+String.raw`A=\frac14\begin{pmatrix}1&5&9&13\\2&2&6&10\\5&1&3&7\end{pmatrix}`],
+ans:String.raw`\(A=\dfrac14\begin{pmatrix}1&5&9&13\\2&2&6&10\\5&1&3&7\end{pmatrix}\)`,
+hint:"Compute each absolute value first, then divide by 4.",
+mistake:"Dropping the absolute value sign, so negative entries stay negative.",flag:null},
+
+{id:"2-23-03",vol:2,marks:"2&3",topic:"det",
+q:String.raw`If \(A=\begin{pmatrix}0&\sin\alpha&\cos\alpha\\\sin\alpha&0&\sin\beta\\\cos\alpha&-\sin\beta&0\end{pmatrix}\), find \(|A|\).`,
+steps:[String.raw`|A|=0\cdot(0+\sin^2\beta)-\sin\alpha(0-\sin\beta\cos\alpha)+\cos\alpha(-\sin\alpha\sin\beta-0)`,
+String.raw`=\sin\alpha\sin\beta\cos\alpha-\sin\alpha\sin\beta\cos\alpha=0`],
+ans:String.raw`\(|A|=0\)`,hint:"Expand along the first row.",
+mistake:"Losing the minus sign on -sin β in the (3,2) entry.",flag:null},
+
+{id:"2-23-04",vol:2,marks:"2&3",topic:"det",
+q:String.raw`Find the area of the triangle whose vertices are \((-2,-3),\ (3,2),\ (-1,-8)\).`,
+steps:[String.raw`\Delta=\frac12\begin{vmatrix}1&x_1&y_1\\1&x_2&y_2\\1&x_3&y_3\end{vmatrix}=\frac12\begin{vmatrix}1&-2&-3\\1&3&2\\1&-1&-8\end{vmatrix}`,
+String.raw`\text{Expand: }1(3\cdot(-8)-2\cdot(-1))+2(1\cdot(-8)-2\cdot1)-3(1\cdot(-1)-3\cdot1)`,
+String.raw`=1(-22)+2(-10)-3(-4)=-22-20+12=-30`,
+String.raw`\text{Area}=\tfrac12|-30|=15`],
+ans:String.raw`\(15\) square units.`,hint:"Use the determinant formula with a column of 1s, then take the absolute value.",
+mistake:"Forgetting the factor 1/2, or leaving the answer negative.",flag:null},
+
+{id:"2-23-05",vol:2,marks:"2&3",topic:"det",
+q:String.raw`If the area of the triangle with vertices \((-3,0),\ (3,0),\ (0,k)\) is \(9\) square units, find \(k\).`,
+steps:[String.raw`\text{Area}=\tfrac12\begin{vmatrix}1&-3&0\\1&3&0\\1&0&k\end{vmatrix}=\tfrac12\cdot k\cdot(3+3)=3k`,
+String.raw`|3k|=9\Rightarrow |k|=3\Rightarrow k=\pm 3`],
+ans:String.raw`\(k=\pm3\)`,hint:"Expand the determinant along the third column.",
+mistake:"Forgetting that area uses the absolute value, so k can be either sign.",flag:null},
+
+{id:"2-23-06",vol:2,marks:"2&3",topic:"det",
+q:String.raw`Show that \(\begin{vmatrix}3&8&1\\-4&1&1\\-4&1&1\end{vmatrix}\) is a singular matrix.`,
+steps:[String.raw`R_2=R_3\Rightarrow |A|=0`],
+ans:String.raw`\(|A|=0\), so \(A\) is singular.`,hint:"Look for two identical rows first.",
+mistake:"Expanding the determinant when a row check is enough.",flag:null},
+
+{id:"2-23-07",vol:2,marks:"2&3",topic:"det",
+q:String.raw`Compute \(|A|\) using Sarrus' rule, where \(A=\begin{pmatrix}3&4&1\\0&-1&2\\5&-2&6\end{pmatrix}\).`,
+steps:[String.raw`\text{Main diagonals: }(3)(-1)(6)+(4)(2)(5)+(1)(0)(-2)=-18+40+0=22`,
+String.raw`\text{Anti-diagonals: }(1)(-1)(5)+(3)(2)(-2)+(4)(0)(6)=-5-12+0=-17`,
+String.raw`|A|=22-(-17)=39`],
+ans:String.raw`\(|A|=39\)`,hint:"Repeat the first two columns to the right, then add main diagonals and subtract anti-diagonals.",
+mistake:"Mixing up which diagonal products are added and which are subtracted.",flag:null},
+
+{id:"2-23-08",vol:2,marks:"2&3",topic:"det",
+q:String.raw`Without expanding, evaluate \(\begin{vmatrix}x+y&y+z&z+x\\z&x&y\\1&1&1\end{vmatrix}\).`,
+steps:[String.raw`\text{Expanding along row 1 (using the minors of rows 2 and 3):}`,
+String.raw`(x+y)(x-y)-(y+z)(z-y)+(z+x)(z-x)`,
+String.raw`=x^2-y^2-z^2+y^2+z^2-x^2=0`],
+ans:String.raw`\(0\)`,hint:"Check numerically (x=1,y=2,z=3 gives 0) and then show the general expansion vanishes.",
+mistake:"Treating the answer as (x+y+z) times something without checking.",flag:null},
+
+{id:"2-23-09",vol:2,marks:"2&3",topic:"det",
+q:String.raw`Show that \(\begin{vmatrix}0&c&b\\c&0&a\\b&a&0\end{vmatrix}^2=\begin{vmatrix}b^2+c^2&ab&ac\\ab&c^2+a^2&bc\\ac&bc&a^2+b^2\end{vmatrix}\).`,
+steps:[String.raw`\det\begin{pmatrix}0&c&b\\c&0&a\\b&a&0\end{pmatrix}=0-c(0-ab)+b(ca-0)=2abc`,
+String.raw`\text{LHS}=(2abc)^2=4a^2b^2c^2`,
+String.raw`\text{Let }M\text{ be the matrix above. }M^2=\begin{pmatrix}b^2+c^2&ab&ac\\ab&c^2+a^2&bc\\ac&bc&a^2+b^2\end{pmatrix},\ \det(M^2)=(\det M)^2=4a^2b^2c^2`],
+ans:String.raw`Shown: both sides equal \(4a^2b^2c^2\).`,
+hint:"Evaluate the first determinant, then use det(M²) = (det M)².",
+mistake:"Expanding the right-hand side incorrectly. Using det(M²) = (det M)² avoids it.",flag:null},
+
+{id:"2-23-10",vol:2,marks:"2&3",topic:"vec",
+q:String.raw`Find the unit vector in the direction of \(5\hat i-3\hat j+4\hat k\).`,
+steps:[String.raw`\vec a=5\hat i-3\hat j+4\hat k,\quad |\vec a|=\sqrt{25+9+16}=\sqrt{50}`,
+String.raw`\hat a=\frac{\vec a}{|\vec a|}=\frac{5\hat i-3\hat j+4\hat k}{\sqrt{50}}`],
+ans:String.raw`\(\hat a=\dfrac{5\hat i-3\hat j+4\hat k}{\sqrt{50}}\)`,hint:"Divide the vector by its length.",
+mistake:"Forgetting to divide by the length, or using the length squared.",flag:null},
+
+{id:"2-23-11",vol:2,marks:"2&3",topic:"vec",
+q:String.raw`Find the modulus, direction ratios and direction cosines of \(3\hat i-4\hat j+8\hat k\).`,
+steps:[String.raw`|\vec r|=\sqrt{9+16+64}=\sqrt{89}`,
+String.raw`\text{Direction ratios: }(3,-4,8)`,
+String.raw`\text{Direction cosines: }\left(\frac{3}{\sqrt{89}},\ \frac{-4}{\sqrt{89}},\ \frac{8}{\sqrt{89}}\right)`],
+ans:String.raw`Modulus \(\sqrt{89}\); direction ratios \((3,-4,8)\); direction cosines \(\left(\tfrac{3}{\sqrt{89}},\tfrac{-4}{\sqrt{89}},\tfrac{8}{\sqrt{89}}\right)\).`,
+hint:"Direction cosines are each component divided by the modulus.",
+mistake:"Confusing direction ratios with direction cosines (the cosines are divided by the modulus).",flag:null},
+
+{id:"2-23-12",vol:2,marks:"2&3",topic:"vec",
+q:String.raw`If \(\vec a=2\hat i+\lambda\hat j+\hat k\) and \(\vec b=\hat i-2\hat j+3\hat k\) are perpendicular, find \(\lambda\).`,
+steps:[String.raw`\vec a\cdot\vec b=0\Rightarrow 2(1)+\lambda(-2)+1(3)=0`,
+String.raw`2-2\lambda+3=0\Rightarrow \lambda=\tfrac52`],
+ans:String.raw`\(\lambda=\dfrac52\)`,hint:"Dot product of perpendicular vectors is zero.",
+mistake:"Taking the cross product instead of the dot product.",flag:null}
+);
+// Volume II - Easy 2 and 3 mark questions (Q13-Q24)
+var QB = (typeof window!=="undefined") ? (window.QB = window.QB || []) : (globalThis.QB = globalThis.QB || []);
+QB.push(
+{id:"2-23-13",vol:2,marks:"2&3",topic:"vec",
+q:String.raw`Find the projection of \(\vec b=\hat i+3\hat j+7\hat k\) on \(\vec a=2\hat i+6\hat j+3\hat k\).`,
+steps:[String.raw`\vec a\cdot\vec b=2+18+21=41,\qquad |\vec a|=\sqrt{4+36+9}=7`,
+String.raw`\text{Projection}=\frac{\vec a\cdot\vec b}{|\vec a|}=\frac{41}{7}`],
+ans:String.raw`\(\dfrac{41}{7}\)`,hint:"Projection of b on a = (a·b)/|a|.",
+mistake:"Dividing by |a|² instead of |a| (that gives the vector projection's scalar part).",flag:null},
+
+{id:"2-23-14",vol:2,marks:"2&3",topic:"vec",
+q:String.raw`Show that the points with position vectors \(2\hat i+3\hat j-5\hat k\), \(3\hat i+\hat j-2\hat k\) and \(6\hat i-5\hat j+7\hat k\) are collinear.`,
+steps:[String.raw`\vec{AB}=\vec{OB}-\vec{OA}=\hat i-2\hat j+3\hat k`,
+String.raw`\vec{AC}=\vec{OC}-\vec{OA}=4\hat i-8\hat j+12\hat k=4\vec{AB}`,
+String.raw`\therefore\ \vec{AC}=4\vec{AB}\Rightarrow A,B,C\text{ are collinear}`],
+ans:String.raw`Collinear, since \(\vec{AC}=4\vec{AB}\).`,
+hint:"Show one side vector is a scalar multiple of another.",
+mistake:"Checking only one pair of direction ratios.",flag:null},
+
+{id:"2-23-15",vol:2,marks:"2&3",topic:"vec",
+q:String.raw`For any vector \(\vec a=x\hat i+y\hat j+z\hat k\), prove that \(|\vec a\times\hat i|^2+|\vec a\times\hat j|^2+|\vec a\times\hat k|^2=2|\vec a|^2\).`,
+steps:[String.raw`\vec a\times\hat i=(0,\ z,\ -y),\quad |\vec a\times\hat i|^2=y^2+z^2`,
+String.raw`\vec a\times\hat j=(-z,\ 0,\ x),\quad |\vec a\times\hat j|^2=z^2+x^2`,
+String.raw`\vec a\times\hat k=(y,\ -x,\ 0),\quad |\vec a\times\hat k|^2=x^2+y^2`,
+String.raw`\text{Sum}=2(x^2+y^2+z^2)=2|\vec a|^2`],
+ans:String.raw`Proved: the sum equals \(2|\vec a|^2\).`,
+hint:"Compute each cross product by its determinant, then add the squared magnitudes.",
+mistake:"Mixing up the signs in the cross product components. The sum is unaffected, but the components must be correct.",flag:null},
+
+{id:"2-23-16",vol:2,marks:"2&3",topic:"lim",
+q:String.raw`Calculate \(\displaystyle\lim_{x\to 3}\dfrac{x^2-6x+5}{x^3-8x+7}\).`,
+steps:[String.raw`\text{Substitute }x=3:\ \text{numerator}=9-18+5=-4,\quad \text{denominator}=27-24+7=10`,
+String.raw`\lim=\frac{-4}{10}=-\frac25`],
+ans:String.raw`\(-\dfrac25\)`,hint:"The denominator is nonzero at x = 3, so direct substitution works.",
+mistake:"Writing -4/10 and not simplifying to -2/5.",flag:null},
+
+{id:"2-23-17",vol:2,marks:"2&3",topic:"lim",
+q:String.raw`Calculate \(\displaystyle\lim_{x\to 1}\dfrac{x^3-1}{x-1}\).`,
+steps:[String.raw`\text{Use }\lim_{x\to a}\frac{x^n-a^n}{x-a}=na^{n-1}\text{ with }n=3,\ a=1`,
+String.raw`=3\cdot 1^2=3`],
+ans:String.raw`\(3\)`,hint:"This is the standard limit x^n - a^n over x - a.",
+mistake:"Substituting x = 1 directly (it gives 0/0).",flag:null},
+
+{id:"2-23-18",vol:2,marks:"2&3",topic:"lim",
+q:String.raw`Find the positive integer \(n\) so that \(\displaystyle\lim_{x\to 3}\dfrac{x^n-3^n}{x-3}=27\).`,
+steps:[String.raw`\lim_{x\to 3}\frac{x^n-3^n}{x-3}=n\cdot 3^{n-1}`,
+String.raw`n\cdot 3^{n-1}=27=3\times 3^2\Rightarrow n=3`],
+ans:String.raw`\(n=3\)`,hint:"Use n a^{n-1} with a = 3, then match 27 = 3 · 3².",
+mistake:"Writing n = 27 directly from n·3^{n-1}.",flag:null},
+
+{id:"2-23-19",vol:2,marks:"2&3",topic:"trlim",
+q:String.raw`Compute \(\displaystyle\lim_{x\to 0}\dfrac{\sin\alpha x}{\sin\beta x}\).`,
+steps:[String.raw`\frac{\sin\alpha x}{\sin\beta x}=\frac{\sin\alpha x}{\alpha x}\cdot\frac{\beta x}{\sin\beta x}\cdot\frac{\alpha x}{\beta x}`,
+String.raw`\lim_{x\to0}=1\cdot 1\cdot\frac{\alpha}{\beta}=\frac{\alpha}{\beta}`],
+ans:String.raw`\(\dfrac{\alpha}{\beta}\)`,hint:"Rewrite each sine as sin(kx)/(kx), using lim sin u / u = 1.",
+mistake:"Cancelling x in sin(αx) before taking the limit, which is not allowed.",flag:null},
+
+{id:"2-23-20",vol:2,marks:"2&3",topic:"trlim",
+q:String.raw`Compute \(\displaystyle\lim_{x\to 0}\dfrac{\tan 2x}{\sin 5x}\).`,
+steps:[String.raw`\frac{\tan 2x}{\sin 5x}=\frac{\tan 2x}{2x}\cdot\frac{2x}{5x}\cdot\frac{5x}{\sin 5x}`,
+String.raw`\lim_{x\to 0}=1\cdot\frac25\cdot 1=\frac25`],
+ans:String.raw`\(\dfrac25\)`,hint:"Use lim tan u / u = 1 and lim sin u / u = 1.",
+mistake:"Forgetting that tan 2x / 2x → 1 while the factor 2/5 remains.",flag:null},
+
+{id:"2-23-21",vol:2,marks:"2&3",topic:"diff",
+q:String.raw`Find \(\dfrac{dy}{dx}\) if \(y=\sqrt{x+\sqrt x}\).`,
+steps:[String.raw`\text{Let }u=x+\sqrt x,\quad y=\sqrt u`,
+String.raw`\frac{dy}{du}=\frac{1}{2\sqrt u},\qquad \frac{du}{dx}=1+\frac{1}{2\sqrt x}`,
+String.raw`\frac{dy}{dx}=\frac{1}{2\sqrt{x+\sqrt x}}\left(1+\frac{1}{2\sqrt x}\right)`],
+ans:String.raw`\(\dfrac{dy}{dx}=\dfrac{1}{2\sqrt{x+\sqrt x}}\left(1+\dfrac{1}{2\sqrt x}\right)\)`,
+hint:"Chain rule with u = x + √x.",
+mistake:"Forgetting the derivative of √x inside the outer square root.",flag:null},
+
+{id:"2-23-22",vol:2,marks:"2&3",topic:"diff",
+q:String.raw`Find \(\dfrac{dy}{dx}\) if \(x=a(t-\sin t)\) and \(y=a(1-\cos t)\).`,
+steps:[String.raw`\frac{dx}{dt}=a(1-\cos t),\qquad \frac{dy}{dt}=a\sin t`,
+String.raw`\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{a\sin t}{a(1-\cos t)}=\frac{\sin t}{1-\cos t}`],
+ans:String.raw`\(\dfrac{dy}{dx}=\dfrac{\sin t}{1-\cos t}\)`,hint:"Parametric form: dy/dx = (dy/dt)/(dx/dt).",
+mistake:"Writing dx/dt = a(t - sin t) and similar errors. Differentiate each parametric equation.",flag:null},
+
+{id:"2-23-23",vol:2,marks:"2&3",topic:"diff",
+q:String.raw`Find \(\dfrac{dy}{dx}\) if \(x^2+y^2=1\).`,
+steps:[String.raw`\text{Differentiate w.r.t. }x:\ 2x+2y\frac{dy}{dx}=0`,
+String.raw`\frac{dy}{dx}=-\frac{x}{y}`],
+ans:String.raw`\(\dfrac{dy}{dx}=-\dfrac{x}{y}\)`,hint:"Implicit differentiation: differentiate each term, and treat y as a function of x.",
+mistake:"Forgetting the chain-rule factor dy/dx when differentiating y².",flag:null},
+
+{id:"2-23-24",vol:2,marks:"2&3",topic:"diff",
+q:String.raw`Find \(\dfrac{dy}{dx}\) if \(x^y=y^x\).`,
+steps:[String.raw`\text{Take logs: }y\log x=x\log y`,
+String.raw`\text{Differentiate: }\frac yx+\log x\frac{dy}{dx}=\frac xy\frac{dy}{dx}+\log y`,
+String.raw`\frac{dy}{dx}\left(\log x-\frac xy\right)=\log y-\frac yx`,
+String.raw`\frac{dy}{dx}=\frac{y(x\log y-y)}{x(y\log x-x)}`],
+ans:String.raw`\(\dfrac{dy}{dx}=\dfrac{y(x\log y-y)}{x(y\log x-x)}\)`,
+hint:"Take logarithms first. Then differentiate implicitly, using the product rule on y log x and x log y.",
+mistake:"Differentiating x^y directly as y·x^{y-1}. That ignores the variable exponent.",flag:null}
+);
+
+// Concept modules. Each follows: what it is, why it matters, definitions, formula discovery, misconceptions, exam approach.
+var MODULES = [
+{key:"fn",vol:1,title:"Functions and piecewise functions",
+what:"A function assigns exactly one output to each input. A piecewise function uses different rules on different intervals of x.",
+why:"Piecewise rules model tax slabs, speed limits and any situation where the rule changes at a boundary.",
+defs:["Domain: allowed inputs. Range: outputs obtained.","Piecewise: the rule depends on which interval x lies in; check endpoints carefully (e.g. [-2,1) includes -2 but not 1)."],
+formulas:["f(x)=\\begin{cases}\\text{rule}_1 & x\\in I_1\\\\ \\text{rule}_2 & x\\in I_2\\end{cases}"],
+discovery:"To evaluate f(a): find the interval that contains a first, then substitute into that rule only.",
+misconceptions:["Using the rule for the wrong interval.","Treating an endpoint as belonging to the wrong piece."],
+exam:{m2:"Write the chosen interval, then substitute.",m3:"Show each interval check in one line.",m5:"Tabulate each interval, substitute, and state the final value clearly."}},
+
+{key:"sets",vol:1,title:"Sets, subsets and power sets",
+what:"A set is a collection of distinct objects. A subset B of A has every element of B inside A. The power set P(A) is the set of all subsets of A.",
+why:"Sets underpin counting, probability and relations.",
+defs:["n(A) = number of elements in A.","Power set: n[P(A)] = 2^{n(A)}."],
+formulas:["n[P(A)]=2^{n(A)}","n(A\\cup B)=n(A)+n(B)-n(A\\cap B)","n(A\\triangle B)=n(A\\cup B)-n(A\\cap B)"],
+discovery:"Each element of A is either in a subset or not, so there are 2 choices per element, giving 2^n subsets.",
+misconceptions:["Writing n[P(A)] = n(A)^2 or 2n(A).","Forgetting that the symmetric difference removes the intersection."],
+exam:{m2:"Write the formula, then substitute.",m3:"Use n(A∪B) to find the overlap before the final answer.",m5:"Build the Venn region counts step by step."}},
+
+{key:"venn",vol:1,title:"Venn diagrams and survey problems",
+what:"A Venn diagram shows sets as overlapping regions. Survey problems use percentages or counts for each region.",
+why:"Survey data (who likes what) is solved with the same region logic.",
+defs:["Only A = A minus all overlaps with B and C.","Region counts add up to the total population."],
+formulas:["n(A\\cup B\\cup C)=n(A)+n(B)+n(C)-n(A\\cap B)-n(B\\cap C)-n(C\\cap A)+n(A\\cap B\\cap C)"],
+discovery:"Start from the centre (all three) and subtract each overlap from its parent set.",
+misconceptions:["Subtracting pairwise overlaps without first removing the triple overlap.","Mixing percentages with counts."],
+exam:{m2:"Write one region formula.",m3:"Show the region subtraction.",m5:"Fill the full Venn diagram, then answer each part."}},
+
+{key:"rel",vol:1,title:"Relations and equivalence relations",
+what:"A relation R on a set links pairs (a,b). An equivalence relation is reflexive, symmetric and transitive.",
+why:"Equivalence classes group objects that behave alike (e.g. same remainder).",
+defs:["Reflexive: aRa for all a.","Symmetric: aRb ⇒ bRa.","Transitive: aRb and bRc ⇒ aRc."],
+formulas:["m-n \\text{ divisible by } k \\Rightarrow mRn \\text{ is an equivalence relation}"],
+discovery:"Write each property in symbols, then check it using the defining rule (e.g. m-n = 12k).",
+misconceptions:["Concluding symmetry from one example.","Forgetting to check transitivity with an explicit counterexample."],
+exam:{m2:"List the pairs.",m3:"Check two properties with a short argument.",m5:"Prove all three properties, then state the conclusion."}},
+
+{key:"bij",vol:1,title:"One-one, onto and bijective functions",
+what:"f is one-one if different inputs give different outputs; onto if every output is reached; bijective if both hold. Only bijections have inverses.",
+why:"Inverses let you undo a function (e.g. converting units back).",
+defs:["Inverse f^{-1}: f^{-1}(f(x))=x and f(f^{-1}(y))=y."],
+formulas:["y=2x-3\\Rightarrow f^{-1}(x)=\\frac{x+3}{2}"],
+discovery:"Solve y = f(x) for x. The resulting expression, with y renamed x, is the inverse.",
+misconceptions:["Forgetting to check both composites give the identity.","Solving with the wrong sign."],
+exam:{m2:"Solve for x, state the inverse.",m3:"Also check one composite.",m5:"Show both composites, then conclude bijectivity."}},
+
+{key:"comp",vol:1,title:"Inverse functions and composition",
+what:"(f∘g)(x)=f(g(x)): apply g first, then f. Composition is not commutative in general.",
+why:"Composition chains two processes together.",
+defs:["f∘g and g∘f can differ.","Identity: (f∘f^{-1})(x)=x."],
+formulas:["(f\\circ g)(x)=f(g(x))"],
+discovery:"For piecewise functions, first find the sign of the inner function to pick the right piece of the outer function.",
+misconceptions:["Reversing the order (f∘g means apply g first).","Choosing the outer piece before checking the inner output's sign."],
+exam:{m2:"Apply the inner function first.",m3:"Write the value of the inner function, then apply the outer one.",m5:"Split into cases by sign, then combine."}},
+
+{key:"graph",vol:1,title:"Graphs of functions",
+what:"A graph plots (x, f(x)). Standard shapes (lines, parabolas, cubics, |x|) are the base for transformations.",
+why:"Graphs show roots, turning points and behaviour at a glance.",
+defs:["Vertex: turning point of a parabola or V-graph.","Intercepts: where the graph meets the axes."],
+formulas:["y=x^2\\ \\text{(vertex }(0,0))","y=(x+a)^2\\ \\text{(vertex }(-a,0))"],
+discovery:"Plot a table of values, then join the points with the expected shape.",
+misconceptions:["Shifting (x+1)^2 to the right.","Plotting too few points to see the shape."],
+exam:{m2:"Give vertex and direction.",m3:"Show a table and sketch.",m5:"Sketch with labelled points, axes and transformations."}},
+
+{key:"transf",vol:1,title:"Transformations and modulus graphs",
+what:"Shifts, reflections and scalings change a base graph. For y = f(x) + k, the graph moves up by k; for y = f(x + h), it moves left by h.",
+why:"Transformations let you sketch many graphs from one base graph.",
+defs:["|x| is the absolute value: distance from zero."],
+formulas:["y=f(x-h)+k\\ \\text{moves right } h,\\ \\text{up } k","y=-f(x)\\ \\text{reflects in the x-axis}"],
+discovery:"Find the vertex of the base graph, then move it by the shifts.",
+misconceptions:["Thinking f(x+h) moves right.","Reflecting in the wrong axis."],
+exam:{m2:"Name the shift direction.",m3:"Name each shift and give the new vertex.",m5:"Plot the base graph, apply each transformation in order, and label points."}},
+
+{key:"trigtr",vol:1,title:"Trigonometric graph transformations",
+what:"sin, cos and tan can be transformed by changing their input and output. Identities simplify the input first.",
+why:"Trig graphs model waves: sound, tides, daylight.",
+defs:["Period: the length of one full cycle."],
+formulas:["\\sin(-x)=-\\sin x","\\sin\\left(\\tfrac\\pi2-x\\right)=\\cos x","\\text{period of }\\sin 2x=\\pi"],
+discovery:"Use an identity to rewrite the function as a basic graph, then apply the scaling and shifts.",
+misconceptions:["Treating sin 2x as a stretch rather than a compression.","Ignoring the sign change when reflecting."],
+exam:{m2:"Use one identity.",m3:"Name the transformation and the period.",m5:"Rewrite, identify the base graph, and sketch with key points."}},
+
+{key:"log",vol:1,title:"Logarithms and logarithmic identities",
+what:"A logarithm is the power to which a base must be raised. The identities turn products into sums and powers into multiples.",
+why:"Logarithms turn huge numbers and multiplicative growth into manageable sums (sound levels, earthquakes, pH).",
+defs:["log_a b = c means a^c = b."],
+formulas:["\\log(mn)=\\log m+\\log n","\\log\\frac mn=\\log m-\\log n","\\log m^p=p\\log m","\\log_a b\\cdot\\log_b a=1","\\log_a b=\\frac{\\log_c b}{\\log_c a}"],
+discovery:"Write each number as a power of a common base, then apply the power rule.",
+misconceptions:["log(a+b) = log a + log b.","Forgetting the change-of-base rule when bases differ."],
+exam:{m2:"Apply one identity.",m3:"Show each step.",m5:"Combine logs step by step and check with substitution."}},
+
+{key:"pf",vol:1,title:"Partial fractions",
+what:"Split a rational function into simpler fractions with denominators (x-a) or quadratic factors.",
+why:"Partial fractions make integration and series expansion easier.",
+defs:["Proper fraction: numerator degree less than denominator.","Improper fraction: divide first."],
+formulas:["\\frac{f(x)}{(x-a)(x-b)}=\\frac{A}{x-a}+\\frac{B}{x-b}","\\frac{Bx+C}{x^2+1}\\ \\text{for an irreducible quadratic}"],
+discovery:"Match coefficients, or use the cover-up method at each root.",
+misconceptions:["Skipping the division when degrees are equal.","Using a constant numerator for x² + 1."],
+exam:{m2:"Set up the form.",m3:"Find A, B by substitution.",m5:"Divide if needed, set up the form, solve, and check one value."}},
+
+{key:"surd",vol:1,title:"Rationalisation and surds",
+what:"A surd is an irrational root such as √2. Rationalising removes surds from a denominator by multiplying by the conjugate.",
+why:"Standard form for answers and easier arithmetic.",
+defs:["Conjugate of a + √b is a − √b."],
+formulas:["\\frac{1}{a+\\sqrt b}=\\frac{a-\\sqrt b}{a^2-b}","(\\sqrt a-\\sqrt b)^2=a+b-2\\sqrt{ab}"],
+discovery:"Multiply top and bottom by the conjugate, then use the difference of squares.",
+misconceptions:["Changing only one sign of the conjugate.","Taking √(x+y) = √x + √y."],
+exam:{m2:"Multiply by the conjugate.",m3:"Show the difference of squares step.",m5:"Chain several rationalisations and cancel terms."}},
+
+{key:"ind",vol:1,title:"Mathematical induction",
+what:"To prove P(n) for all n ≥ 1: check the base case P(1), assume P(k), then prove P(k+1).",
+why:"Induction proves infinite families of results (sums, divisibility) in a finite number of steps.",
+defs:["Base case: P(1) is true.","Induction step: P(k) ⇒ P(k+1)."],
+formulas:["\\sum_{r=1}^n r=\\frac{n(n+1)}2","\\sum_{r=1}^n r^2=\\frac{n(n+1)(2n+1)}6","\\sum_{r=1}^n r^3=\\left[\\frac{n(n+1)}2\\right]^2"],
+discovery:"Add the (k+1)th term to the assumed sum and factorise to match the formula with k+1.",
+misconceptions:["Assuming P(k+1) without showing the algebra.","Forgetting the base case."],
+exam:{m2:"Show the base case and one line of the step.",m3:"Complete the step with factorising.",m5:"Full base case, assumption, step with clear algebra, and a concluding sentence."}},
+
+{key:"approx",vol:1,title:"Binomial and limiting approximations",
+what:"For small x, (1+x)^n ≈ 1 + nx. For expressions like (x³+c)^{1/3} with large x, expand using the binomial series in c/x³.",
+why:"Approximations give quick estimates when exact arithmetic is hard.",
+defs:["Binomial series: (1+u)^n = 1 + nu + n(n−1)u²/2! + …"],
+formulas:["(1+u)^n\\approx 1+nu\\ \\text{for small } u","\\sqrt[3]{x^3+c}\\approx x+\\frac{c}{3x^2}\\ \\text{for large } x"],
+discovery:"Factor out the leading term so that the remaining bracket is 1 + (small quantity).",
+misconceptions:["Keeping only the leading term, which gives zero.","Mis-dividing by 3 in the cube root."],
+exam:{m2:"Expand to first order.",m3:"Factor and expand.",m5:"Expand each term, then combine and simplify the difference."}},
+
+{key:"quad",vol:1,title:"Quadratic equations and inequalities",
+what:"A quadratic has the form ax² + bx + c. Its roots give the sign pattern, which solves inequalities.",
+why:"Inequalities describe ranges (profit above a level, safe speeds).",
+defs:["Sum of roots = -b/a; product of roots = c/a."],
+formulas:["x^2-(\\alpha+\\beta)x+\\alpha\\beta=0","\\text{If }a>0,\\ ax^2+bx+c\\le 0\\text{ between the roots}"],
+discovery:"Factorise, mark the roots on a number line, then test a point in each interval.",
+misconceptions:["Choosing the outside of the roots for ≤ 0 on an upward parabola.","Forgetting to reverse the inequality when multiplying by a negative."],
+exam:{m2:"Give the roots.",m3:"Mark the roots and choose the interval.",m5:"Use a number-line test and state the solution set."}},
+
+{key:"modu",vol:1,title:"Modulus equations and inequalities",
+what:"|A| = B means A = B or A = -B. |x-a| < b means a-b < x < a+b.",
+why:"Absolute value measures distance and tolerance.",
+defs:["|u| = u if u ≥ 0 and -u if u < 0."],
+formulas:["|A|=B\\Rightarrow A=\\pm B","|x-a|<b\\Leftrightarrow a-b<x<a+b"],
+discovery:"Split into the two cases, or use the distance interpretation.",
+misconceptions:["Forgetting the second case.","Writing 7 < x > 11 instead of 7 < x < 11."],
+exam:{m2:"Write both cases.",m3:"Solve both cases and check.",m5:"Full case split with checks."}},
+
+{key:"pair",vol:1,title:"Pair of straight lines (parallel lines and distance)",
+what:"ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of straight lines when Δ = abc + 2fgh − af² − bg² − ch² = 0.",
+why:"Used to find the angle between two lines given by one combined equation.",
+defs:["If h² > ab: intersecting lines. If h² = ab: parallel lines. Angle: tanθ = 2√(h²−ab)/(a+b)."],
+formulas:["\\Delta=abc+2fgh-af^2-bg^2-ch^2","\\tan\\theta=\\frac{2\\sqrt{h^2-ab}}{a+b}","d=2\\sqrt{\\frac{g^2-ac}{a(a+b)}}\\ \\text{(parallel lines)}"],
+discovery:"For parallel lines the quadratic part is a perfect square, so the lines can be factored as (√a x + … + p)(√a x + … + q).",
+misconceptions:["Using h instead of 2h for the xy term.","Writing the distance formula result under a square root again."],
+exam:{m2:"Check Δ = 0 (or h² = ab).",m3:"Compute h² − ab and the angle.",m5:"Show Δ = 0, factor into two lines, then find the angle or distance."}},
+
+{key:"line",vol:1,title:"Straight lines: equations, parallel and perpendicular",
+what:"A line can be written as y - y₁ = m(x - x₁). Parallel lines have equal slopes; perpendicular lines have slopes whose product is -1.",
+why:"Used in maps, road layouts and graph plotting.",
+defs:["Slope m = (y₂ − y₁)/(x₂ − x₁)."],
+formulas:["y-y_1=m(x-x_1)","ax+by=k\\ \\text{parallel to}\\ ax+by=c","\\text{Perpendicular: } bx-ay=k"],
+discovery:"Keep the same coefficients for parallel lines; swap them and change one sign for perpendicular lines.",
+misconceptions:["Reversing the slope formula.","Taking the reciprocal of the slope without changing its sign."],
+exam:{m2:"Find the slope and write the equation.",m3:"Use the parallel or perpendicular rule.",m5:"Combine line equations with a short geometric check."}},
+
+{key:"pnc",vol:1,title:"Permutations and combinations",
+what:"A permutation counts ordered arrangements; a combination counts selections where order does not matter.",
+why:"Counting problems: committees, passwords, seating plans.",
+defs:["nPr = n!/(n−r)!","nCr = n!/(r!(n−r)!)","nPr = r! · nCr"],
+formulas:["{}^nP_r=\\frac{n!}{(n-r)!}","{}^nC_r=\\frac{n!}{r!(n-r)!}","{}^nC_r={}^nC_{n-r}","{}^nC_r+{}^nC_{r-1}={}^{n+1}C_r"],
+discovery:"Arranging r items from n gives n(n−1)…(n−r+1) choices. Dividing by r! removes the order.",
+misconceptions:["Using nPr when order does not matter.","Using 15P3 to count triangles, which counts each triangle 6 times."],
+exam:{m2:"Decide order matters or not, then apply one formula.",m3:"Set up and solve for n or r.",m5:"Combine nPr and nCr to find the unknown and verify by substitution."}},
+
+{key:"matrix",vol:2,title:"Matrices and matrix operations",
+what:"A matrix is a rectangular array of numbers. Matrices of the same size add entrywise; a matrix product uses rows times columns.",
+why:"Matrices encode systems of equations, transformations and data tables.",
+defs:["m×n: m rows and n columns.","Transpose Aᵀ: rows become columns."],
+formulas:["a_{ij}=f(i,j)\\ \\text{(construction)}","(A^T)_{ij}=a_{ji}"],
+discovery:"Substitute each (i,j) pair into the rule and fill the matrix row by row.",
+misconceptions:["Swapping i and j when constructing.","Mis-ordering the dimensions m×n."],
+exam:{m2:"Build the matrix from the rule.",m3:"Show two entries and the final matrix.",m5:"Full construction with checks."}},
+
+{key:"symm",vol:2,title:"Symmetric and skew-symmetric matrices",
+what:"A symmetric matrix equals its transpose. A skew-symmetric matrix equals minus its transpose. Every square matrix is a symmetric plus a skew-symmetric matrix.",
+why:"Used in statistics (covariance) and physics.",
+defs:["Symmetric: Aᵀ = A.","Skew: Aᵀ = −A (diagonal entries are 0)."],
+formulas:["A=\\tfrac12(A+A^T)+\\tfrac12(A-A^T)"],
+discovery:"Write the transpose, add to get the symmetric part, subtract to get the skew part.",
+misconceptions:["Forgetting the 1/2 factor.","Forgetting that a skew matrix has zeros on the diagonal."],
+exam:{m2:"State the transpose.",m3:"Show the sum and difference.",m5:"Compute A + Aᵀ and A − Aᵀ, halve, and check that the parts add to A."}},
+
+{key:"det",vol:2,title:"Determinants and their properties",
+what:"A determinant is a number from a square matrix. It is zero when rows or columns are linearly dependent.",
+why:"Used to find areas, solve equations and test invertibility.",
+defs:["2×2: ad − bc.","Area of a triangle = ½|det|."],
+formulas:["\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc","\\text{Area}=\\tfrac12\\begin{vmatrix}1&x_1&y_1\\\\1&x_2&y_2\\\\1&x_3&y_3\\end{vmatrix}"],
+discovery:"Expand along a row or column, or use Sarrus' rule for 3×3. Identical rows give zero.",
+misconceptions:["Forgetting the absolute value for area.","Dropping signs in cofactor expansion."],
+exam:{m2:"Expand one determinant.",m3:"Use a property to show zero, or compute the area.",m5:"Factor using the factor theorem or prove an identity step by step."}},
+
+{key:"logdet",vol:2,title:"Logarithmic and determinant-based problems",
+what:"Determinants with logarithm entries use the change of base and the log rules to simplify before computing.",
+why:"Shows how log identities and determinant properties combine.",
+defs:["log_a b · log_b a = 1."],
+formulas:["\\log_a b\\cdot\\log_b c=\\log_a c","\\log_{a^k}b=\\tfrac1k\\log_a b"],
+discovery:"Simplify each entry with the change-of-base rules, then compute the determinant.",
+misconceptions:["Pairing the wrong entries in ad − bc.","Thinking log_a b · log_a c = log_a(bc)."],
+exam:{m2:"Simplify one entry.",m3:"Compute one determinant.",m5:"Compute both determinants and multiply, with exact and decimal values."}},
+
+{key:"vec",vol:2,title:"Vectors",
+what:"A vector has magnitude and direction. Position vectors locate points from the origin. The dot product measures alignment; the cross product gives a perpendicular vector.",
+why:"Vectors describe forces, velocities and geometry in 3D.",
+defs:["Unit vector: magnitude 1; û = a/|a|.","Direction cosines: components divided by |a|."],
+formulas:["|\\vec a|=\\sqrt{x^2+y^2+z^2}","\\vec a\\cdot\\vec b=0\\Leftrightarrow \\text{perpendicular}","\\text{Proj}=\\frac{\\vec a\\cdot\\vec b}{|\\vec a|}"],
+discovery:"Compute components by subtracting position vectors, then use the magnitude and dot product formulas.",
+misconceptions:["Using the cross product when the dot product is needed.","Dividing by |a|² instead of |a| for the projection."],
+exam:{m2:"Compute one magnitude or dot product.",m3:"Show the perpendicularity or collinearity.",m5:"Use the section formula, position vectors, or coplanarity with a full argument."}},
+
+{key:"lim",vol:2,title:"Limits",
+what:"lim_{x→a} f(x) is the value f approaches as x gets close to a. If substitution gives 0/0, factorise or rationalise first.",
+why:"Limits are the foundation of differentiation.",
+defs:["0/0 is an indeterminate form."],
+formulas:["\\lim_{x\\to a}\\frac{x^n-a^n}{x-a}=na^{n-1}"],
+discovery:"Factor the numerator, cancel (x−a), then substitute.",
+misconceptions:["Writing the limit as x → 0 when the point is a.","Substituting 0/0 and stopping."],
+exam:{m2:"Substitute if possible.",m3:"Factor and cancel.",m5:"Full factorisation, then clear substitution."}},
+
+{key:"trlim",vol:2,title:"Standard trigonometric limits",
+what:"lim_{θ→0} sinθ/θ = 1 and lim_{θ→0} tanθ/θ = 1. Use them after rewriting the expression to match the form sin u / u.",
+why:"These limits are the building blocks for derivatives of trig functions.",
+defs:["Key idea: match the denominator to the angle inside the sine."],
+formulas:["\\lim_{\\theta\\to0}\\frac{\\sin\\theta}{\\theta}=1","\\lim_{x\\to0}\\frac{\\sin\\alpha x}{\\sin\\beta x}=\\frac\\alpha\\beta"],
+discovery:"Multiply and divide by the angle to make the standard form, then take the limit of each factor.",
+misconceptions:["Cancelling x inside sin(αx) before taking the limit.","Forgetting the leftover factor such as 2/5."],
+exam:{m2:"State the standard limit.",m3:"Rewrite to the standard form.",m5:"Rewrite each factor, take the limit, and combine."}},
+
+{key:"diff",vol:2,title:"Differentiation (chain, parametric, implicit, logarithmic)",
+what:"Differentiation gives the rate of change. The chain rule handles composites; parametric, implicit and logarithmic differentiation handle other forms.",
+why:"Rates of change describe speed, growth and optimisation.",
+defs:["Parametric: dy/dx = (dy/dt)/(dx/dt).","Implicit: differentiate both sides and solve for dy/dx.","Logarithmic: take logs first when the variable is in an exponent."],
+formulas:["\\frac{dy}{dx}=\\frac{dy}{du}\\cdot\\frac{du}{dx}","\\frac{d}{dx}\\sqrt x=\\frac{1}{2\\sqrt x}","\\frac{d}{dx}\\tan^{-1}x=\\frac1{1+x^2}"],
+discovery:"Identify the outer and inner functions and apply the chain rule. For parametric curves, use the ratio of derivatives.",
+misconceptions:["Forgetting the chain factor in y².","Differentiating x^y as y·x^{y−1}."],
+exam:{m2:"Apply the chain rule once.",m3:"Use the parametric or implicit method.",m5:"Derive, simplify and verify a second-derivative identity."}},
+
+{key:"prob",vol:2,title:"Probability (addition, total probability and Bayes)",
+what:"Probability measures how likely an event is. The addition theorem handles overlaps; total probability and Bayes' theorem handle sequences of choices.",
+why:"Used in quality control, medicine and risk.",
+defs:["Complement: P(Ā) = 1 − P(A).","Bayes: P(A_i|B) = P(A_i)P(B|A_i) / ΣP(A_j)P(B|A_j)."],
+formulas:["P(A\\cup B)=P(A)+P(B)-P(A\\cap B)","P(B)=\\sum_i P(A_i)P(B\\mid A_i)"],
+discovery:"Split the sample space into disjoint parts, then use the total probability and Bayes rules.",
+misconceptions:["Adding probabilities of overlapping events.","Confusing P(B|A) with P(A|B)."],
+exam:{m2:"State the rule and substitute.",m3:"Compute a complement or total probability.",m5:"Set out the full Bayes calculation with a clear denominator."}}
+];
+
+// Newly created practice MCQs (NOT original PDF questions). Answers are computed by code.
+var PRACTICE = (function(){
+  var seed = 20261217;
+  function rnd(){ seed = (seed*1103515245 + 12345) & 0x7fffffff; return seed/0x7fffffff; }
+  function ri(a,b){ return a + Math.floor(rnd()*(b-a+1)); }
+  function fact(n){ var r=1; for(var i=2;i<=n;i++) r*=i; return r; }
+  function nPr(n,r){ return fact(n)/fact(n-r); }
+  function nCr(n,r){ return fact(n)/(fact(r)*fact(n-r)); }
+  function shuffleOpts(correct, distract, level, topic, idx, q, exp){
+    var opts = [String(correct)].concat(distract.map(String));
+    // ensure unique options
+    var seen = {}; opts = opts.filter(function(o){ if(seen[o]) return false; seen[o]=1; return true; });
+    var ansVal = String(correct);
+    for(var i=opts.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=opts[i]; opts[i]=opts[j]; opts[j]=t; }
+    return {id:'P-'+topic+'-'+(idx+1), topic:topic, level:level, q:q, opts:opts, ans:opts.indexOf(ansVal), exp:exp};
+  }
+  var out = [];
+  // ---- Permutations and combinations (pnc) ----
+  var pncLevels=[1,1,1,1,2,2,2,3,3,3];
+  for(var i=0;i<10;i++){
+    var L=pncLevels[i];
+    if(L===1){ var n=ri(5,8), r=ri(2,3); out.push(shuffleOpts(nPr(n,r), [nCr(n,r), Math.pow(n,r), nPr(n,r)+n], 1,'pnc',i,
+      String.raw`\text{Evaluate }{}^{${n}}P_{${r}}.`, String.raw`{}^{${n}}P_{${r}}=\frac{${n}!}{(${n}-${r})!}=${nPr(n,r)}`)); }
+    else if(L===2){ var n2=ri(6,10), r2=ri(2,4); out.push(shuffleOpts(nCr(n2,r2), [nPr(n2,r2), nCr(n2,r2)+r2, nCr(n2,r2-1)], 2,'pnc',i,
+      String.raw`\text{Evaluate }{}^{${n2}}C_{${r2}}.`, String.raw`{}^{${n2}}C_{${r2}}=${nCr(n2,r2)}`)); }
+    else { var n3=ri(5,9), r3=ri(2,4); var v=nCr(n3,r3-1)+nCr(n3,r3); out.push(shuffleOpts(v, [nCr(n3,r3), nCr(n3+1,r3+1), nPr(n3+1,r3)], 3,'pnc',i,
+      String.raw`\text{Find }{}^{${n3}}C_{${r3-1}}+{}^{${n3}}C_{${r3}}\text{ (use Pascal's rule).}`, String.raw`=${nCr(n3+1,r3)}=\,{}^{${n3+1}}C_{${r3}}`)); }
+  }
+  // ---- Determinants (det) ----
+  for(var j=0;j<10;j++){
+    var lev = j<4?1:(j<7?2:3);
+    if(lev===1){ var a=ri(-5,5),b=ri(-5,5),c=ri(-5,5),d=ri(-5,5); var D=a*d-b*c;
+      out.push(shuffleOpts(D,[a*d+b*c, a*c-b*d, D+2],1,'det',10+j,
+        String.raw`\text{Evaluate }\begin{vmatrix}${a}&${b}\\${c}&${d}\end{vmatrix}.`, String.raw`ad-bc=(${a})(${d})-(${b})(${c})=${D}`)); }
+    else if(lev===2){ var p=ri(-4,4), q=ri(-4,4), r2=ri(-4,4), s=ri(-4,4); var Dd=p*s-q*r2;
+      out.push(shuffleOpts(4*Dd,[2*Dd,Dd,8*Dd],2,'det',10+j,
+        String.raw`\text{If }\begin{vmatrix}${p}&${q}\\${r2}&${s}\end{vmatrix}=${Dd}\text{, find }\begin{vmatrix}${2*p}&${2*q}\\${2*r2}&${2*s}\end{vmatrix}.`, String.raw`\text{Each row is doubled, so the determinant is multiplied by }2^2=4.`)); }
+    else { var A=ri(2,6), B=ri(2,6); out.push(shuffleOpts(A*B,[A+B,A-B,A*B+1],3,'det',10+j,
+        String.raw`\text{If }|A|=${A}\text{ and }|B|=${B}\text{ (both }2\times2\text{), find }|AB|.`, String.raw`|AB|=|A|\,|B|=${A*B}`)); }
+  }
+  // ---- Pair of straight lines (pair) ----
+  function gcd(x,y){ x=Math.abs(x); y=Math.abs(y); while(y){ var t=y; y=x%y; x=t; } return x||1; }
+  function frac(n,d){ if(d<0){n=-n;d=-d;} var g=gcd(n,d); n/=g; d/=g; return d===1? String(n) : (n+'/'+d); }
+  for(var k=0;k<10;k++){
+    var lv = k<4?1:(k<7?2:3);
+    if(lv===1){ var aa=ri(1,5), bb=ri(-5,5), hh=ri(-5,5); var disc=hh*hh-aa*bb; var ans;
+      if(disc>0) ans='intersecting lines'; else if(disc===0) ans='parallel lines'; else ans='no real lines (only the origin is real)';
+      var all=['intersecting lines','parallel lines','no real lines (only the origin is real)'];
+      var opts=all.slice(); for(var z=opts.length-1;z>0;z--){ var y=Math.floor(rnd()*(z+1)); var t2=opts[z];opts[z]=opts[y];opts[y]=t2; }
+      out.push({id:'P-pair-'+(k+1),topic:'pair',level:1,q:String.raw`\text{For }${aa}x^2+${2*hh}xy+${bb}y^2=0\text{, what kind of lines does it represent?}`,opts:opts,ans:opts.indexOf(ans),exp:String.raw`h^2-ab=${disc}`});
+    }
+    else if(lv===2){
+      // choose a, b, h with a+b != 0 and h^2-ab a positive perfect square
+      var a2,b2,h2,dd,rt;
+      do { a2=ri(1,4); b2=ri(-4,4); h2=ri(-6,6); dd=h2*h2-a2*b2; rt=Math.round(Math.sqrt(Math.max(dd,0))); }
+      while(!(dd>0 && rt*rt===dd && a2+b2!==0));
+      var correctTan = frac(2*rt, Math.abs(a2+b2));
+      out.push(shuffleOpts(correctTan, [frac(rt, Math.abs(a2+b2)), frac(2*dd, Math.abs(a2+b2)), frac(2*rt, Math.abs(a2+b2)+1)],2,'pair',20+k,
+        String.raw`\text{For }${a2}x^2+${2*h2}xy+${b2}y^2=0\text{, find }|\tan\theta|\text{ between the two lines.}`,
+        String.raw`h^2-ab=${dd}=${rt}^2,\qquad |\tan\theta|=\frac{2\sqrt{${dd}}}{|${a2}+(${b2})|}=${correctTan}`));
+    }
+    else {
+      // h^2 = ab with h a positive integer
+      var hv, m1, m2c;
+      do { hv=ri(1,6); var divs=[1,2,3,4,6].filter(function(d){ return (hv*hv)%d===0; }); m1=divs[ri(0,divs.length-1)]; m2c=(hv*hv)/m1; }
+      while(m1===undefined);
+      out.push(shuffleOpts(hv, [hv+1, 2*hv, hv+2, hv*hv+1], 3,'pair',20+k,
+        String.raw`\text{For }${m1}x^2+2hxy+${m2c}y^2=0\text{ to represent parallel lines (}h>0\text{), find }h.`,
+        String.raw`h^2=ab=${m1}\cdot ${m2c}=${hv*hv}\Rightarrow h=${hv}`));
+    }
+  }
+  // ---- Logarithms (log) ----
+  for(var l=0;l<10;l++){
+    var lvl = l<4?1:(l<7?2:3);
+    if(lvl===1){ var base=ri(2,5), ex=ri(2,5); out.push(shuffleOpts(ex,[ex+1, base, ex*2],1,'log',30+l,
+      String.raw`\text{Evaluate }\log_{${base}}\!\left(${base}^{${ex}}\right).`, String.raw`\log_b b^k=k`)); }
+    else if(lvl===2){ var b1=ri(2,3), e1=ri(1,4), e2=ri(1,4); out.push(shuffleOpts(e1+e2,[e1*e2, e1+e2+1, Math.abs(e1-e2)],2,'log',30+l,
+      String.raw`\text{Simplify }\log_{${b1}}\!\left(${Math.pow(b1,e1)}\right)+\log_{${b1}}\!\left(${Math.pow(b1,e2)}\right).`, String.raw`=\log_{${b1}}\!\left(${Math.pow(b1,e1)}\cdot${Math.pow(b1,e2)}\right)=${e1+e2}`)); }
+    else { var ba=ri(2,6), bb2=ri(2,6); if(ba===bb2) bb2=ba+1; out.push(shuffleOpts(1,[0, ba, bb2],3,'log',30+l,
+      String.raw`\text{Find }\log_{${ba}}${bb2}\cdot\log_{${bb2}}${ba}.`, String.raw`\log_a b\cdot\log_b a=1`)); }
+  }
+  return out;
+})();
+
+// ---------- core helpers ----------
+var APP = {};
+function $(s,root){ return (root||document).querySelector(s); }
+function $$(s,root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
+function mx(t){ return String(t).replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+var STORE_KEY='g11mlm_portal_v1';
+function loadProgress(){
+  try{ var raw=localStorage.getItem(STORE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return {viewed:{},quiz:{},exams:[],name:'',cls:'',theme:'light',easy:false};
+}
+var PROG = loadProgress();
+function saveProgress(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(PROG)); }catch(e){ toast('Progress could not be saved (storage unavailable).'); } }
+function toast(msg){ var t=$('#toast'); if(!t) return; t.textContent=msg; t.classList.remove('hidden'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.add('hidden');},2600); }
+function topicTitle(key){ var m=MODULES.filter(function(x){return x.key===key;})[0]; return m?m.title:key; }
+function topicVol(key){ var m=MODULES.filter(function(x){return x.key===key;})[0]; return m?m.vol:0; }
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise([el]).catch(function(){}); }
+  else { setTimeout(function(){ typeset(el); }, 300); }
+}
+// render a step: '@' prefix = prose, otherwise display LaTeX
+function renderStep(s){
+  if(s.charAt(0)==='@') return '<div class="s">'+mx(s.substring(1))+'</div>';
+  return '<div class="s">\\['+mx(s)+'\\]</div>';
+}
+function setTheme(t){ PROG.theme=t; document.documentElement.setAttribute('data-theme',t); saveProgress(); }
+
+// ---------- navigation ----------
+function renderNav(active){
+  var nav=$('#nav'); var h='';
+  h+='<button data-go="#/dashboard" class="'+(active==='#/dashboard'?'on':'')+'">Dashboard</button>';
+  h+='<h3>Volume I</h3>';
+  MODULES.filter(function(m){return m.vol===1;}).forEach(function(m){ h+='<button data-go="#/topic/'+m.key+'" class="'+(active==='#/topic/'+m.key?'on':'')+'">'+esc(m.title)+'</button>'; });
+  h+='<h3>Volume II</h3>';
+  MODULES.filter(function(m){return m.vol===2;}).forEach(function(m){ h+='<button data-go="#/topic/'+m.key+'" class="'+(active==='#/topic/'+m.key?'on':'')+'">'+esc(m.title)+'</button>'; });
+  h+='<h3>Tools</h3>';
+  [['#/bank','Question bank (all 116)'],['#/practice','Practice (new questions)'],['#/exam','Examination mode'],['#/wb','Smart whiteboard'],['#/report','Performance report'],['#/about','About, sources and limits']].forEach(function(p){
+    h+='<button data-go="'+p[0]+'" class="'+(active===p[0]?'on':'')+'">'+p[1]+'</button>'; });
+  nav.innerHTML=h;
+}
+
+// ---------- progress helpers ----------
+function markViewed(id){ if(!PROG.viewed[id]){ PROG.viewed[id]=1; saveProgress(); updateProgressBar(); } }
+function updateProgressBar(){
+  var n=Object.keys(PROG.viewed).length; var pct=Math.round(100*n/QB.length);
+  var el=$('#overall'); if(el){ el.style.width=pct+'%'; $('#overallTxt').textContent=n+' of '+QB.length+' questions opened ('+pct+'%)'; }
+}
+
+// ---------- question card ----------
+function questionCard(q, opts){
+  opts=opts||{};
+  var volPill = q.vol===1?'<span class="pill p-v1">Vol I</span>':'<span class="pill p-v2">Vol II</span>';
+  var mPill = q.marks===5?'<span class="pill p-m5">5 marks</span>':'<span class="pill p-m23">2 &amp; 3 marks</span>';
+  var h='<div class="card qcard" data-id="'+q.id+'">';
+  h+='<div>'+volPill+mPill+'<span class="badge">'+esc(q.id)+' · '+esc(topicTitle(q.topic))+'</span></div>';
+  h+='<div class="qtext">'+mx(q.q)+'</div>';
+  h+='<div class="toolbar">';
+  h+='<button class="btn ghost" data-act="hint">Hint</button>';
+  h+='<button class="btn purple" data-act="sol">Show solution</button>';
+  h+='<button class="btn ghost" data-act="easy">Step-by-step (easy mode)</button>';
+  h+='</div>';
+  h+='<div class="hint hidden" data-role="hint">'+esc(q.hint)+'</div>';
+  h+='<div class="sol hidden" data-role="sol">';
+  h+='<div class="steps">'+q.steps.map(renderStep).join('')+'</div>';
+  h+='<div class="answer">Answer: '+mx(q.ans.indexOf('\\(')>=0||q.ans.indexOf('\\[')>=0? q.ans : '\\('+q.ans+'\\)')+'</div>';
+  h+='<div class="mistake"><b>Common mistake:</b> '+esc(q.mistake)+'</div>';
+  if(q.flag){
+    var f=q.flag; var label={'printed-error':'Printed-answer error','printing-error':'Printing error in the source','question-error':'Question/working mismatch','question-typo':'Typo in the question','incomplete':'Incomplete in the printed solution','note':'Note'}[f.type]||'Note';
+    h+='<div class="flag"><b>'+label+'.</b><br>Printed: '+(f.printed||'')+'<br>Correct: '+(f.correct||'')+'<br><i>'+(f.why||'')+'</i></div>';
+  }
+  h+='</div>';
+  h+='<div class="badge">Source: '+(q.vol===1?'Volume I':'Volume II')+' (original PDF). Solution re-checked against the question.</div>';
+  h+='</div>';
+  return h;
+}
+// the question text in a card is LaTeX written with \( \) inline; wrap as display when it has no delimiters
+function fixDelims(){}
+
+// easy-mode reveals one step at a time
+// One delegated listener on #main handles question buttons and MCQ checks for every page.
+function bindQuestionEvents(root){ /* bound once on #main in bindPageEvents() */ }
+function qClick(e){
+  var b=e.target.closest('button[data-act]'); if(!b) return;
+  var card=b.closest('.qcard'); if(!card) return; var id=card.getAttribute('data-id'); var act=b.getAttribute('data-act');
+  if(act==='hint'){ $('[data-role=hint]',card).classList.toggle('hidden'); }
+  if(act==='sol'){ var sd=$('[data-role=sol]',card); sd.classList.toggle('hidden'); if(!sd.classList.contains('hidden')){ markViewed(id); typeset(card);} }
+  if(act==='easy'){ easyMode(card,id); }
+}
+function easyMode(card,id){
+  var q=QB.filter(function(x){return x.id===id;})[0]; markViewed(id);
+  var wrap=$('[data-role=sol]',card); wrap.classList.remove('hidden');
+  var steps=$$('.steps .s',card); if(!steps.length) return;
+  var box=$('.steps',card); var k=box.getAttribute('data-k');
+  if(k===null){ steps.forEach(function(s,i){ if(i>0) s.classList.add('hidden'); }); box.setAttribute('data-k','1'); k=1; }
+  else { k=parseInt(k,10); }
+  if(k<steps.length){ steps[k].classList.remove('hidden'); box.setAttribute('data-k',String(k+1)); typeset(box); }
+  var btn=$('[data-act=easy]',card);
+  btn.textContent = (k+1<steps.length)? 'Next step ('+(k+2)+' of '+steps.length+')' : 'All steps shown';
+  if(k+1>=steps.length) btn.disabled=true;
+}
+
+// ---------- pages ----------
+function pageDashboard(){
+  var n=Object.keys(PROG.viewed).length;
+  var h='<h2>Grade 11 Mathematics: Interactive Portal</h2>';
+  h+='<p class="badge">Built from the uploaded PDF <b>11th em mlm</b> (Samacheer Kalvi, Mr. A. Irudayaraj). Mathematical content is checked, and printed errors are shown as flags.</p>';
+  h+='<div class="card"><b>Overall progress</b><div class="bar"><i id="overall"></i></div><div class="badge" id="overallTxt"></div></div>';
+  h+='<div class="grid">';
+  h+='<button class="tile t-blue" data-go="#/bank"><b>Question bank</b><span>All 116 PDF questions with solutions, hints and corrections.</span></button>';
+  h+='<button class="tile t-purple" data-go="#/practice"><b>Practice</b><span>40 newly created MCQs with instant feedback, in three levels.</span></button>';
+  h+='<button class="tile t-orange" data-go="#/exam"><b>Examination mode</b><span>Timer, navigation, review and an automatic score for practice MCQs.</span></button>';
+  h+='<button class="tile t-green" data-go="#/wb"><b>Smart whiteboard</b><span>Pen, eraser, colours, undo/redo, grid, text and save.</span></button>';
+  h+='<button class="tile t-blue" data-go="#/report"><b>Performance report</b><span>Printable report with topic-wise analysis.</span></button>';
+  h+='<button class="tile t-purple" data-go="#/about"><b>About and limits</b><span>Sources, corrections found, what is and is not covered.</span></button>';
+  h+='</div>';
+  h+='<div class="card"><b>Volume I</b> &mdash; 62 questions (35 five-mark, 27 two/three-mark), '+MODULES.filter(function(m){return m.vol===1;}).length+' topic modules.<br><b>Volume II</b> &mdash; 54 questions (30 five-mark, 24 two/three-mark), '+MODULES.filter(function(m){return m.vol===2;}).length+' topic modules.</div>';
+  h+='<div class="card"><b>Easy Learning Mode</b> (for students who find maths hard): <label><input type="checkbox" id="easyToggle" '+(PROG.easy?'checked':'')+'> turn on</label>. Hints come first, and solutions can be revealed one step at a time.</div>';
+  return h;
+}
+
+function pageTopic(key){
+  var m=MODULES.filter(function(x){return x.key===key;})[0];
+  if(!m) return '<p>Topic not found.</p>';
+  var h='<h2>'+esc(m.title)+'</h2><p class="badge">Volume '+(m.vol===1?'I':'II')+' module</p>';
+  h+='<div class="card"><h3>A. What is it?</h3><p>'+esc(m.what)+'</p>';
+  h+='<h3>B. Why do we need it?</h3><p>'+esc(m.why)+'</p>';
+  h+='<h3>C. Important definitions</h3><ul>'+m.defs.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>';
+  h+='<h3>D. Formulas</h3><div class="formula">'+m.formulas.map(function(f){return '\\['+f+'\\]';}).join('')+'</div>';
+  h+='<p><b>How the formula is found:</b> '+esc(m.discovery)+'</p>';
+  h+='<h3>F. Common misconceptions</h3><ul>'+m.misconceptions.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+  h+='<h3>G. Examination approach</h3><table class="tbl"><tr><th>2 marks</th><th>3 marks</th><th>5 marks</th></tr><tr><td>'+esc(m.exam.m2)+'</td><td>'+esc(m.exam.m3)+'</td><td>'+esc(m.exam.m5)+'</td></tr></table></div>';
+  h+='<div class="card"><h3>Interactive demonstration</h3><div id="demo"></div></div>';
+  h+='<div class="card"><h3>Questions from the PDF on this topic</h3><div id="topicQs"></div></div>';
+  h+='<div class="card"><h3>H. Practice (newly created, not from the PDF)</h3><div id="topicPractice"></div></div>';
+  return h;
+}
+function afterTopic(key){
+  var m=MODULES.filter(function(x){return x.key===key;})[0];
+  var demoEl=$('#demo'); if(demoEl && DEMOS[key]) DEMOS[key](demoEl); else if(demoEl) demoEl.innerHTML='<p class="badge">No interactive demo for this topic. Use the questions below and the practice items.</p>';
+  var qs=QB.filter(function(q){return q.topic===key;});
+  $('#topicQs').innerHTML = qs.length? qs.map(questionCard).join('') : '<p>No PDF questions for this topic.</p>';
+  bindQuestionEvents($('#topicQs'));
+  var pr=PRACTICE.filter(function(p){return p.topic===key;});
+  $('#topicPractice').innerHTML = pr.length? pr.map(function(p,i){return mcqHTML(p,'tp'+i);}).join('') : '<p>No practice items for this topic yet.</p>';
+  bindMcq($('#topicPractice'));
+  typeset(document.querySelector('main'));
+}
+
+function pageBank(){
+  var topics=MODULES.map(function(m){return '<option value="'+m.key+'">'+esc(m.title)+'</option>';}).join('');
+  return '<h2>Question bank</h2><p class="badge">Every question in the PDF, with the original printed answer checked against the working. Hints and common mistakes are included.</p>'+
+   '<div class="card row"><select id="fVol"><option value="0">Both volumes</option><option value="1">Volume I</option><option value="2">Volume II</option></select>'+
+   '<select id="fMarks"><option value="0">All marks</option><option value="5">5 marks</option><option value="23">2 &amp; 3 marks</option></select>'+
+   '<select id="fTopic"><option value="">All topics</option>'+topics+'</select>'+
+   '<input id="fSearch" placeholder="Search text (e.g. induction, matrix)" style="flex:1 1 220px"><span class="badge" id="fCount"></span></div><div id="bankList"></div>';
+}
+function bankFilter(){
+  var v=parseInt($('#fVol').value,10), mk=$('#fMarks').value, t=$('#fTopic').value, s=$('#fSearch').value.toLowerCase();
+  var list=QB.filter(function(q){
+    if(v && q.vol!==v) return false;
+    if(mk==='5' && q.marks!==5) return false;
+    if(mk==='23' && q.marks!=='2&3') return false;
+    if(t && q.topic!==t) return false;
+    if(s && (q.q+' '+q.ans+' '+q.id+' '+topicTitle(q.topic)).toLowerCase().indexOf(s)<0) return false;
+    return true;
+  });
+  $('#fCount').textContent=list.length+' question(s)';
+  $('#bankList').innerHTML=list.map(questionCard).join('') || '<p>No questions match.</p>';
+  bindQuestionEvents($('#bankList')); typeset($('#bankList'));
+}
+
+// ---------- MCQ (practice items, used in topic pages and exam) ----------
+function mcqHTML(p,uid){
+  var h='<div class="card mcq" data-mcq="'+p.id+'" data-uid="'+uid+'">';
+  h+='<div><span class="pill p-new">New practice</span><span class="pill '+(p.level===1?'p-v1':(p.level===2?'p-m5':'p-v2'))+'">Level '+p.level+'</span><span class="badge">'+esc(p.id)+'</span></div>';
+  h+='<div class="qtext">\\['+mx(p.q)+'\\]</div>';
+  p.opts.forEach(function(o,i){ var isNum=/^[-0-9\/.\s]+$/.test(o); var txt=isNum? '\\('+o+'\\)' : esc(o); h+='<label><input type="radio" name="'+uid+'" value="'+i+'"> '+txt+'</label>'; });
+  h+='<div class="toolbar"><button class="btn" data-mcqcheck>Check answer</button></div>';
+  h+='<div class="answer hidden" data-mcqexp></div></div>';
+  return h;
+}
+function bindMcq(root){ /* bound once on #main in bindPageEvents() */ }
+function mcqClick(e){
+  var b=e.target.closest('[data-mcqcheck]'); if(!b) return;
+  var card=b.closest('.mcq'); if(!card) return; var id=card.getAttribute('data-mcq'); var uid=card.getAttribute('data-uid');
+  var p=PRACTICE.filter(function(x){return x.id===id;})[0];
+  var sel=$('input[name="'+uid+'"]:checked',card);
+  if(!sel){ toast('Choose an option first.'); return; }
+  var chosen=parseInt(sel.value,10); var labels=$$('label',card);
+  labels.forEach(function(l,i){ l.classList.remove('right','wrong'); if(i===p.ans) l.classList.add('right'); });
+  if(chosen!==p.ans) labels[chosen].classList.add('wrong');
+  var ex=$('[data-mcqexp]',card); ex.classList.remove('hidden');
+  ex.innerHTML=(chosen===p.ans? 'Correct. ':'Not quite. ')+'\\('+mx(p.exp)+'\\)';
+  recordAttempt(p.topic, chosen===p.ans, 'practice');
+  typeset(card);
+  b.disabled=true;
+}
+function bindPageEvents(){
+  var main=document.getElementById('main');
+  if(main._bound) return; main._bound=true;
+  main.addEventListener('click',function(e){ qClick(e); mcqClick(e); });
+}
+function recordAttempt(topic, ok, src){
+  var t=PROG.quiz[topic]||(PROG.quiz[topic]={ok:0,tot:0,wrong:0});
+  t.tot+=1; if(ok) t.ok+=1; else t.wrong+=1; saveProgress();
+}
+
+function pagePractice(){
+  var topics=[['','All topics']].concat(['pnc','det','pair','log'].map(function(k){return [k,topicTitle(k)];}));
+  return '<h2>Practice (newly created questions)</h2><p class="badge">These are not original PDF questions. Each one is labelled and its answer is computed by code. There are 10 per topic for four topics, not yet 10 per every topic. See About for the coverage gap.</p>'+
+   '<div class="card row"><select id="pTopic">'+topics.map(function(t){return '<option value="'+t[0]+'">'+esc(t[1])+'</option>';}).join('')+'</select>'+
+   '<select id="pLevel"><option value="0">All levels</option><option value="1">Level 1: Foundation</option><option value="2">Level 2: Examination</option><option value="3">Level 3: Higher-order</option></select>'+
+   '<span class="badge" id="pCount"></span></div><div id="pList"></div>';
+}
+function practiceFilter(){
+  var t=$('#pTopic').value, l=parseInt($('#pLevel').value,10);
+  var list=PRACTICE.filter(function(p){ return (!t||p.topic===t)&&(!l||p.level===l); });
+  $('#pCount').textContent=list.length+' item(s)';
+  $('#pList').innerHTML=list.map(function(p,i){return mcqHTML(p,'pr'+i);}).join('') || '<p>No items.</p>';
+  bindMcq($('#pList')); typeset($('#pList'));
+}
+
+function pageAbout(){
+  var absent=['Fundamental counting principle (not in the PDF)','Sums of arithmetic and geometric progressions (the PDF uses only the nth-term formula)'];
+  return '<h2>About this portal</h2>'+
+  '<div class="card"><h3>Sources</h3><ul><li>Primary source: uploaded PDF <i>11th em mlm</i>, 25 pages, all pages read and checked.</li><li>Questions: 116 in total (Vol I: 35 five-mark, 27 two/three-mark; Vol II: 30 five-mark, 24 two/three-mark). Every question is included. Original question numbers are kept in each card ID (for example 1-5-09).</li></ul></div>'+
+  '<div class="card"><h3>Printed-answer corrections (flagged in the bank)</h3><ul>'+
+  QB.filter(function(q){return q.flag;}).map(function(q){return '<li><b>'+esc(q.id)+'</b>: '+esc(q.flag.type.replace(/-/g,' '))+'</li>';}).join('')+'</ul></div>'+
+  '<div class="card"><h3>Limits (please read)</h3><ul>'+
+  '<li>Not every topic has a full interactive module. Demos exist for 15 topics; the remaining topics have teaching text and the PDF questions.</li>'+
+  '<li>Practice: 40 new MCQs for four topics (10 each). The brief asks for 10 per major topic across all topics; that is not complete.</li>'+
+  '<li>Topics in the brief that the PDF does not contain: '+absent.map(esc).join('; ')+'.</li>'+
+  '<li>MathJax is loaded from a CDN, so it needs internet access. For offline use, download MathJax 3 (tex-mml-chtml.js) and change the script src in this file.</li>'+
+  '<li>Descriptive answers in exam mode are self-marked against the model solution. Only MCQ practice items are auto-graded.</li>'+
+  '</ul></div>';
+}
+
+// ---------- interactive demonstrations (keyed by module) ----------
+var DEMOS = {};
+function slider(id,label,min,max,val,step){ return '<label class="row">'+label+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" value="'+val+'"> <span id="'+id+'v">'+val+'</span></label>'; }
+function bindSliders(root,cb){ $$('input[type=range],input[type=checkbox],select',root).forEach(function(i){ i.addEventListener('input',function(){ var v=$('#'+i.id+'v'); if(v) v.textContent=i.value; cb(); }); i.addEventListener('change',cb); }); cb(); }
+
+DEMOS.graph = DEMOS.transf = function(el){
+  el.innerHTML = slider('dh','Shift right h',-5,5,1)+slider('dk','Shift up k',-5,5,1)+'<label><input type="checkbox" id="dflip"> reflect in x-axis</label>'+
+   '<svg class="plot" id="gsvg" viewBox="0 0 300 300"></svg><p class="badge" id="gtxt"></p>';
+  bindSliders(el,function(){
+    var h=+$('#dh').value, k=+$('#dk').value, fl=$('#dflip').checked;
+    function X(x){ return 150 + x*15; } function Y(y){ return 150 - y*15; }
+    function path(f){ var d=''; for(var x=-10;x<=10;x+=0.25){ var y=f(x); if(Math.abs(y)>10) continue; d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1); } return d; }
+    var base = path(function(x){ return Math.abs(x); });
+    var tr = path(function(x){ var v=Math.abs(x-h)+k; return fl? -v : v; });
+    var grid=''; for(var g=-10;g<=10;g++){ grid+='<line x1="'+X(g)+'" y1="0" x2="'+X(g)+'" y2="300" stroke="var(--line)" stroke-width="0.5"/><line x1="0" y1="'+Y(g)+'" x2="300" y2="'+Y(g)+'" stroke="var(--line)" stroke-width="0.5"/>'; }
+    $('#gsvg').innerHTML = grid+'<line x1="0" y1="150" x2="300" y2="150" stroke="#475569"/><line x1="150" y1="0" x2="150" y2="300" stroke="#475569"/>'+
+      '<path d="'+base+'" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><path d="'+tr+'" fill="none" stroke="#1d4ed8" stroke-width="3"/>'+
+      '<circle cx="'+X(h)+'" cy="'+Y(fl?-k:k)+'" r="4" fill="#f97316"/>';
+    $('#gtxt').textContent = 'Grey dashed: y = |x|. Blue: y = '+(fl?'-':'')+'|x - '+h+'| '+(k>=0?'+ ':'- ')+Math.abs(k)+'. Vertex (orange) at ('+h+', '+(fl?-k:k)+').';
+  });
+};
+
+DEMOS.sets = DEMOS.venn = function(el){
+  el.innerHTML = slider('va','Only A',0,20,5)+slider('vb','Only B',0,20,4)+slider('vab','A and B',0,20,2)+
+   '<div class="toolbar"><button class="btn ghost" data-m="u">Union</button><button class="btn ghost" data-m="i">Intersection</button><button class="btn ghost" data-m="d">A minus B</button></div>'+
+   '<svg class="plot" viewBox="0 0 300 200"><rect x="2" y="2" width="296" height="196" rx="8" fill="none" stroke="#94a3b8"/><circle id="ca" cx="110" cy="100" r="62" fill="rgba(29,78,216,.15)" stroke="#1d4ed8" stroke-width="2"/><circle id="cb" cx="190" cy="100" r="62" fill="rgba(124,58,237,.15)" stroke="#7c3aed" stroke-width="2"/><text x="60" y="30" font-size="14" fill="#1d4ed8">A</text><text x="232" y="30" font-size="14" fill="#7c3aed">B</text></svg>'+
+   '<p class="badge" id="vt"></p>';
+  var mode='u';
+  $$('[data-m]',el).forEach(function(b){ b.addEventListener('click',function(){ mode=b.getAttribute('data-m'); draw(); }); });
+  function draw(){
+    var a=+$('#va').value,b=+$('#vb').value,ab=+$('#vab').value;
+    var A=a+ab,B=b+ab,U=a+b+ab;
+    var ca=$('#ca'),cb=$('#cb');
+    ca.setAttribute('fill', mode==='u'||mode==='d'?'rgba(29,78,216,.45)':'rgba(29,78,216,.15)');
+    cb.setAttribute('fill', mode==='u'?'rgba(124,58,237,.45)':(mode==='i'?'rgba(124,58,237,.15)':'rgba(124,58,237,.15)'));
+    if(mode==='i'){ ca.setAttribute('fill','rgba(16,163,74,.35)'); cb.setAttribute('fill','rgba(16,163,74,.35)'); }
+    $('#vt').textContent='n(A) = '+A+',  n(B) = '+B+',  n(A∩B) = '+ab+',  n(A∪B) = '+U+',  n(A−B) = '+a+'.  Highlighted: '+({u:'union',i:'intersection',d:'A minus B'})[mode]+'.';
+  }
+  bindSliders(el,draw);
+};
+
+DEMOS.ind = function(el){
+  el.innerHTML = '<p>Example statement: <span class="kbd">1+2+…+n = n(n+1)/2</span>. Step through the proof, then topple the dominoes.</p>'+
+   '<div class="toolbar"><button class="btn" data-s="0">1. Base case</button><button class="btn" data-s="1">2. Assume P(k)</button><button class="btn" data-s="2">3. Show P(k+1)</button><button class="btn good" data-s="3">4. Conclude</button></div>'+
+   '<div class="card" id="indtxt"></div>'+
+   '<div class="row" id="dom">'+[1,2,3,4,5,6].map(function(i){ return '<div class="dom" style="width:34px;height:70px;background:linear-gradient(#1d4ed8,#7c3aed);border-radius:6px;transition:transform .4s;transform-origin:bottom"></div>'; }).join('')+'</div>'+
+   '<div class="toolbar"><button class="btn warn" id="topple">Topple the first domino</button><button class="btn ghost" id="reset">Reset</button></div>';
+  var S=[
+   '\\text{Base } n=1:\\ LHS = 1,\\ RHS = \\frac{1\\cdot 2}{2} = 1.\\ \\text{So } P(1) \\text{ holds.}',
+   '\\text{Assume } P(k):\\ 1+2+\\cdots+k = \\frac{k(k+1)}{2}.',
+   '\\text{Add } (k+1):\\ \\frac{k(k+1)}{2}+(k+1)=\\frac{(k+1)(k+2)}{2}, \\text{ which is } P(k+1).',
+   '\\text{Hence } P(n) \\text{ holds for every } n\\ge 1 \\text{ by induction.}'];
+  function show(i){ $('#indtxt').innerHTML='\\['+S[i]+'\\]'; typeset($('#indtxt')); }
+  $$('[data-s]',el).forEach(function(b){ b.addEventListener('click',function(){ show(+b.getAttribute('data-s')); }); });
+  $('#topple').addEventListener('click',function(){ $$('.dom',el).forEach(function(d,i){ setTimeout(function(){ d.style.transform='rotate(78deg)'; },i*350); }); });
+  $('#reset').addEventListener('click',function(){ $$('.dom',el).forEach(function(d){ d.style.transform=''; }); });
+  show(0);
+};
+
+DEMOS.symm = DEMOS.matrix = function(el){
+  var M=[[1,3,5],[-6,8,3],[-4,6,5]];
+  var h='<p class="badge">Edit any entry. Matrix from PDF Q1.</p><table class="tbl" id="mT">';
+  for(var i=0;i<3;i++){ h+='<tr>'; for(var j=0;j<3;j++){ h+='<td><input type="number" step="1" data-i="'+i+'" data-j="'+j+'" value="'+M[i][j]+'" style="width:70px"></td>'; } h+='</tr>'; }
+  h+='</table><div id="mOut"></div>';
+  el.innerHTML=h;
+  function read(){ var A=[[0,0,0],[0,0,0],[0,0,0]]; $$('input',el).forEach(function(x){ A[+x.getAttribute('data-i')][+x.getAttribute('data-j')]=+x.value||0; }); return A; }
+  function show(A){
+    var T=A.map(function(r,i){return A.map(function(_,j){return A[j][i];});});
+    function grid(X){ return '<table class="tbl">'+X.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+(Math.round(v*100)/100)+'</td>';}).join('')+'</tr>';}).join('')+'</table>'; }
+    var S=A.map(function(r,i){return r.map(function(_,j){return (A[i][j]+A[j][i])/2;});});
+    var K=A.map(function(r,i){return r.map(function(_,j){return (A[i][j]-A[j][i])/2;});});
+    var d=A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])+A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]);
+    $('#mOut').innerHTML='<div class="row" style="align-items:flex-start"><div><b>Aᵀ</b>'+grid(T)+'</div><div><b>½(A+Aᵀ) symmetric</b>'+grid(S)+'</div><div><b>½(A−Aᵀ) skew</b>'+grid(K)+'</div></div><p>|A| = '+d+'</p>';
+  }
+  $$('input',el).forEach(function(x){ x.addEventListener('input',function(){ show(read()); }); });
+  show(M);
+};
+
+DEMOS.det = function(el){
+  el.innerHTML='<p class="badge">2×2 determinant and the area of a triangle with vertices (x₁,y₁), (x₂,y₂), (x₃,y₃). Default: PDF Q4.</p>'+
+   '<div class="row">a <input id="da" type="number" value="1" style="width:80px"> b <input id="db" type="number" value="2" style="width:80px"><br></div>'+
+   '<div class="row">c <input id="dc" type="number" value="3" style="width:80px"> d <input id="dd" type="number" value="4" style="width:80px"></div>'+
+   '<div class="row">Triangle: <input id="x1" type="number" value="-2" style="width:70px"><input id="y1" type="number" value="-3" style="width:70px"> <input id="x2" type="number" value="3" style="width:70px"><input id="y2" type="number" value="2" style="width:70px"> <input id="x3" type="number" value="-1" style="width:70px"><input id="y3" type="number" value="-8" style="width:70px"></div>'+
+   '<div id="detOut" class="answer"></div>';
+  function run(){
+    var a=+$('#da').value,b=+$('#db').value,c=+$('#dc').value,d=+$('#dd').value;
+    var D=a*d-b*c;
+    var x1=+$('#x1').value,y1=+$('#y1').value,x2=+$('#x2').value,y2=+$('#y2').value,x3=+$('#x3').value,y3=+$('#y3').value;
+    var area=Math.abs(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2))/2;
+    $('#detOut').innerHTML='|A| = ad − bc = '+D+'.   Area of triangle = '+area+' square units.';
+  }
+  bindSliders(el,run);
+  $$('input[type=number]',el).forEach(function(i){ i.addEventListener('input',run); });
+  run();
+};
+
+DEMOS.vec = function(el){
+  el.innerHTML = '<p class="badge">Vector a = (x, y, z) and b = (p, q, r). Drag the sliders.</p>'+
+   ['x','y','z','p','q','r'].map(function(n){ return slider('v'+n,n,-5,5,n==='x'?3:(n==='y'?4:(n==='z'?0:(n==='p'?-4:(n==='q'?3:0))))); }).join('')+'<div id="vOut" class="answer"></div>';
+  function run(){
+    var x=+$('#vx').value,y=+$('#vy').value,z=+$('#vz').value,p=+$('#vp').value,q=+$('#vq').value,r=+$('#vr').value;
+    var ma=Math.sqrt(x*x+y*y+z*z), mb=Math.sqrt(p*p+q*q+r*r), dot=x*p+y*q+z*r;
+    var ang = (ma&&mb)? Math.acos(Math.max(-1,Math.min(1,dot/(ma*mb))))*180/Math.PI : NaN;
+    $('#vOut').innerHTML='|a| = '+ma.toFixed(3)+',  |b| = '+mb.toFixed(3)+',  a·b = '+dot+'<br>'+
+      (ma? 'Unit vector of a = ('+(x/ma).toFixed(3)+', '+(y/ma).toFixed(3)+', '+(z/ma).toFixed(3)+')<br>':'')+
+      (isNaN(ang)? '':'Angle between a and b = '+ang.toFixed(2)+'°')+ (dot===0&&ma&&mb?'  (perpendicular)':'');
+  }
+  bindSliders(el,run);
+};
+
+DEMOS.lim = DEMOS.trlim = function(el){
+  el.innerHTML = slider('ln','n in (x^n - 2^n)/(x - 2)',1,6,3)+'<div id="lOut"></div><p class="badge">Table: as x (or θ) gets close to the limit point, the ratio approaches a fixed value.</p>';
+  function run(){
+    var n=+$('#ln').value; var rows=''; var a=2;
+    [2.5,2.1,2.01,2.001,2.0001].forEach(function(x){ rows+='<tr><td>'+x+'</td><td>'+(((Math.pow(x,n)-Math.pow(a,n))/(x-a)).toFixed(6))+'</td></tr>'; });
+    var th=''; [1,0.5,0.1,0.01,0.001].forEach(function(t){ th+='<tr><td>'+t+'</td><td>'+(Math.sin(t)/t).toFixed(6)+'</td></tr>'; });
+    $('#lOut').innerHTML='<div class="row" style="align-items:flex-start"><div><b>x→2</b><table class="tbl"><tr><th>x</th><th>ratio</th></tr>'+rows+'</table><p>Predicted limit n·2^(n−1) = '+(n*Math.pow(2,n-1))+'</p></div><div><b>θ→0</b><table class="tbl"><tr><th>θ</th><th>sinθ/θ</th></tr>'+th+'</table><p>Limit = 1</p></div></div>';
+  }
+  bindSliders(el,run);
+};
+
+DEMOS.pnc = function(el){
+  el.innerHTML = slider('pn','n (letters A…)',1,5,4)+slider('pr','r (chosen)',0,5,2)+'<div id="pOut" class="answer"></div><div id="pList" class="badge"></div>';
+  function fact(k){ var r=1; for(var i=2;i<=k;i++) r*=i; return r; }
+  function run(){
+    var n=+$('#pn').value, r=Math.min(+$('#pr').value,n);
+    var P=fact(n)/fact(n-r), C=fact(n)/(fact(r)*fact(n-r));
+    $('#pOut').innerHTML='nPr = '+P+' (order matters),   nCr = '+C+' (order does not matter),   nPr = r!·nCr = '+(fact(r)*C);
+    var L='ABCDE'.slice(0,n), arr=[];
+    function gen(pref,rest){ if(pref.length===r){ arr.push(pref); return; } for(var i=0;i<rest.length && arr.length<30;i++){ gen(pref+rest[i], rest.slice(0,i)+rest.slice(i+1)); } }
+    gen('',L);
+    $('#pList').innerHTML='First arrangements: '+arr.slice(0,30).join(', ')+(arr.length>30?' …':'');
+  }
+  bindSliders(el,run);
+};
+
+DEMOS.pair = function(el){
+  el.innerHTML = '<p class="badge">Enter a, h, b, g, f, c for ax² + 2hxy + by² + 2gx + 2fy + c = 0. Default: PDF Q31.</p>'+
+   '<div class="row">'+['a','h','b','g','f','c'].map(function(n){ return n+' <input type="number" id="pp'+n+'" value="'+({a:2,h:-0.5,b:-3,g:-3,f:9.5,c:-20})[n]+'" step="0.5" style="width:80px">'; }).join(' ')+'</div><div id="ppOut" class="answer"></div>';
+  function run(){
+    var a=+$('#ppa').value,h=+$('#pph').value,b=+$('#ppb').value,g=+$('#ppg').value,f=+$('#ppf').value,c=+$('#ppc').value;
+    var D=a*b*c+2*f*g*h-a*f*f-b*g*g-c*h*h, hh=h*h-a*b;
+    var cls = D!==0? 'not a pair of straight lines (Δ ≠ 0)' : (hh>0?'a pair of intersecting lines':(hh===0?'a pair of parallel (or coincident) lines':'imaginary lines meeting only at one point'));
+    var out='Δ = '+D+';  h² − ab = '+hh+'  →  '+cls+'.';
+    if(D===0 && a+b!==0 && hh>=0) out+='<br>Angle θ = tan⁻¹(2√(h²−ab)/(a+b)) = '+(Math.atan(2*Math.sqrt(hh)/Math.abs(a+b))*180/Math.PI).toFixed(2)+'° (between the two lines).';
+    if(D===0 && hh===0 && a!==0 && a+b!==0) out+='<br>Distance between parallel lines = 2√((g²−ac)/(a(a+b))) = '+(2*Math.sqrt((g*g-a*c)/(a*(a+b)))).toFixed(4)+'.';
+    $('#ppOut').innerHTML=out;
+  }
+  bindSliders(el,run);
+  $$('input[type=number]',el).forEach(function(i){ i.addEventListener('input',run); });
+  run();
+};
+
+DEMOS.prob = function(el){
+  el.innerHTML = slider('pa1','P(A₁) %',1,99,40)+slider('pb1','P(B|A₁) %',0,100,4)+slider('pb2','P(B|A₂) %',0,100,5)+'<div id="pbOut" class="answer"></div><p class="badge">Two-source Bayes calculator (PDF Q28–29). A₂ has probability 1 − P(A₁).</p>';
+  function run(){
+    var p1=(+$('#pa1').value)/100, p2=1-p1, l1=(+$('#pb1').value)/100, l2=(+$('#pb2').value)/100;
+    var pB=p1*l1+p2*l2; var post= pB? (p2*l2)/pB : NaN;
+    $('#pbOut').innerHTML='P(B) = '+pB.toFixed(4)+';  P(A₂ | B) = '+(isNaN(post)?'undefined':post.toFixed(4))+' (= '+(isNaN(post)?'':(post*100).toFixed(2)+'%')+')';
+  }
+  bindSliders(el,run);
+};
+
+DEMOS.log = function(el){
+  el.innerHTML = slider('lb','base b',2,9,2)+slider('lx','number x',2,64,8)+'<div id="lgOut" class="answer"></div>';
+  function run(){
+    var b=+$('#lb').value,x=+$('#lx').value; var v=Math.log(x)/Math.log(b); var r=Math.round(v);
+    var exact = Math.abs(Math.pow(b,r)-x)<1e-9;
+    $('#lgOut').innerHTML='log_'+b+'('+x+') = ln '+x+' / ln '+b+' = '+v.toFixed(6)+(exact? '  (exact: '+r+')':'')+'.  Check: log_a b · log_b a = 1 always.';
+  }
+  bindSliders(el,run);
+};
+
+// ---------- exam mode ----------
+var EXAM = null;
+function pageExam(){
+  var topics=MODULES.map(function(m){ return '<label style="display:block"><input type="checkbox" class="exTopic" value="'+m.key+'" checked> '+esc(m.title)+' <span class="badge">(Vol '+(m.vol===1?'I':'II')+')</span></label>'; }).join('');
+  return '<h2>Examination practice</h2><p class="badge">Choose the paper, then start. Descriptive questions are self-marked against the model solution. Practice MCQs are marked automatically.</p>'+
+  '<div class="card"><div class="row"><label>Volume <select id="exVol"><option value="0">Both</option><option value="1">I</option><option value="2">II</option></select></label>'+
+  '<label>Marks <select id="exMarks"><option value="0">Both</option><option value="5">5 marks</option><option value="23">2 &amp; 3 marks</option></select></label>'+
+  '<label>Number of questions <input type="number" id="exN" min="1" max="40" value="10" style="width:80px"></label>'+
+  '<label><input type="checkbox" id="exMcq" checked> include MCQ practice items</label>'+
+  '<label>Time (minutes) <input type="number" id="exT" min="5" max="180" value="30" style="width:80px"></label></div>'+
+  '<p><b>Topics</b> (untick to remove)</p><div style="max-height:220px;overflow:auto">'+topics+'</div>'+
+  '<div class="toolbar"><button class="btn good" id="exStart">Start examination</button></div></div><div id="exArea"></div>';
+}
+function startExam(){
+  var vol=parseInt($('#exVol').value,10), mk=$('#exMarks').value, n=Math.max(1,parseInt($('#exN').value,10)||10);
+  var mcq=$('#exMcq').checked, mins=Math.max(5,parseInt($('#exT').value,10)||30);
+  var topicSel=$$('.exTopic:checked').map(function(c){return c.value;});
+  var pool=QB.filter(function(q){ return topicSel.indexOf(q.topic)>=0 && (!vol||q.vol===vol) && (mk==='0'||(mk==='5'&&q.marks===5)||(mk==='23'&&q.marks==='2&3')); })
+    .map(function(q){ return {kind:'desc', q:q}; });
+  if(mcq) PRACTICE.forEach(function(p){ if(topicSel.indexOf(p.topic)>=0 && (!vol||topicVol(p.topic)===vol)) pool.push({kind:'mcq', p:p}); });
+  if(!pool.length){ toast('No questions match these choices.'); return; }
+  for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  var items=pool.slice(0,Math.min(n,pool.length));
+  EXAM={items:items, cur:0, ans:{}, review:{}, selfMark:{}, start:Date.now(), end:Date.now()+mins*60000, secs:mins*60, submitted:false, topics:topicSel};
+  $('#exArea').innerHTML='<div class="exam-top card row"><span>Question <b id="exNo"></b> of '+items.length+'</span><span class="timer" id="exTimer"></span><button class="btn ghost" id="exRev">Mark for review</button><button class="btn" id="exPrev">Previous</button><button class="btn" id="exNext">Next</button><button class="btn warn" id="exSubmit">Submit examination</button></div>'+
+    '<div class="row" id="exNav"></div><div id="exBody"></div>';
+  $('#exPrev').onclick=function(){ EXAM.cur=Math.max(0,EXAM.cur-1); drawExam(); };
+  $('#exNext').onclick=function(){ EXAM.cur=Math.min(EXAM.items.length-1,EXAM.cur+1); drawExam(); };
+  $('#exRev').onclick=function(){ EXAM.review[EXAM.cur]=!EXAM.review[EXAM.cur]; drawExam(); };
+  $('#exSubmit').onclick=function(){ if(confirm('Submit the examination now?')) submitExam(false); };
+  drawExam();
+  if(window._exTimer) clearInterval(window._exTimer);
+  window._exTimer=setInterval(function(){
+    if(!EXAM||EXAM.submitted){ clearInterval(window._exTimer); return; }
+    var left=Math.max(0,Math.round((EXAM.end-Date.now())/1000));
+    var tEl=$('#exTimer'); if(tEl) tEl.textContent='Time left '+Math.floor(left/60)+':'+('0'+(left%60)).slice(-2);
+    if(left<=0){ submitExam(true); }
+  },1000);
+}
+function drawExam(){
+  var it=EXAM.items[EXAM.cur], i=EXAM.cur;
+  $('#exNo').textContent=(i+1);
+  drawNavOnly();
+  var body='';
+  if(it.kind==='mcq'){
+    var p=it.p; body='<div class="card mcq" data-mcq="'+p.id+'" data-uid="ex'+i+'"><span class="pill p-new">Objective (auto-marked)</span><div class="qtext">\\['+p.q+'\\]</div>'+
+      p.opts.map(function(o,k){ var isNum=/^[-0-9\/.\s]+$/.test(o); var txt=isNum?'\\('+o+'\\)':esc(o); return '<label><input type="radio" name="ex'+i+'" value="'+k+'" '+(EXAM.ans[i]===k?'checked':'')+'> '+txt+'</label>'; }).join('')+'</div>';
+  } else {
+    var q=it.q; body='<div class="card"><span class="pill p-m5">'+(q.marks===5?'5 marks':'2 &amp; 3 marks')+'</span><span class="badge">'+esc(q.id)+'</span><div class="qtext">'+mx(q.q)+'</div>'+
+      '<label>Your working (optional, for your own record)<br><textarea rows="6" style="width:100%" id="exWork">'+esc(EXAM.ans[i]||'')+'</textarea></label>'+
+      '<div class="toolbar"><button class="btn purple" id="exModel">Show model solution and rubric</button></div>'+
+      '<div class="hidden" id="exModelBox"><div class="steps">'+q.steps.map(renderStep).join('')+'</div><div class="answer">Answer: '+mx(q.ans.indexOf('\\(')>=0?q.ans:'\\('+q.ans+'\\)')+'</div>'+
+      '<p><b>Rubric:</b> full marks for the correct method with every key step shown and the final answer stated; half for correct method with a slip; zero for no valid method.</p>'+
+      '<p>Mark your own work: <label><input type="radio" name="self'+i+'" value="1" '+(EXAM.selfMark[i]===1?'checked':'')+'> Correct</label> <label><input type="radio" name="self'+i+'" value="0.5" '+(EXAM.selfMark[i]===0.5?'checked':'')+'> Partly</label> <label><input type="radio" name="self'+i+'" value="0" '+(EXAM.selfMark[i]===0?'checked':'')+'> Incorrect</label></p></div></div>';
+  }
+  $('#exBody').innerHTML=body; bindExamInputs(it,i); typeset($('#exBody'));
+}
+function bindExamInputs(it,i){
+  $$('#exBody input[type=radio]').forEach(function(r){
+    r.onchange=function(){
+      if(it.kind==='mcq') EXAM.ans[i]=parseInt(r.value,10);
+      else EXAM.selfMark[i]=parseFloat(r.value);
+      EXAM.ans[i]=EXAM.ans[i]; drawNavOnly();
+    };
+  });
+  var w=$('#exWork'); if(w) w.oninput=function(){ EXAM.ans[i]=w.value; drawNavOnly(); };
+  var m=$('#exModel'); if(m) m.onclick=function(){ $('#exModelBox').classList.remove('hidden'); typeset($('#exModelBox')); };
+}
+function drawNavOnly(){
+  $('#exNav').innerHTML=EXAM.items.map(function(_,k){ var st=(EXAM.ans[k]!==undefined||EXAM.selfMark[k]!==undefined)?'good':'ghost'; if(EXAM.review[k]) st='warn'; return '<button class="btn '+(st==='ghost'?'ghost':st)+'" data-nav="'+k+'" style="min-width:40px">'+(k+1)+'</button>'; }).join('');
+  $$('[data-nav]',$('#exNav')).forEach(function(b){ b.onclick=function(){ EXAM.cur=+b.getAttribute('data-nav'); drawExam(); }; });
+}
+function submitExam(auto){
+  if(!EXAM||EXAM.submitted) return; EXAM.submitted=true; clearInterval(window._exTimer);
+  var usedSec=Math.round((Date.now()-EXAM.start)/1000);
+  var mcqTot=0, mcqOk=0, descTot=0, descScore=0, topicStat={}, wrongTopics={};
+  EXAM.items.forEach(function(it,i){
+    if(it.kind==='mcq'){ mcqTot++; var ok=(EXAM.ans[i]===it.p.ans); if(ok) mcqOk++; var t=it.p.topic; topicStat[t]=topicStat[t]||{ok:0,tot:0}; topicStat[t].tot++; if(ok) topicStat[t].ok++; else wrongTopics[t]=(wrongTopics[t]||0)+1; recordAttempt(t, ok, 'exam'); }
+    else { descTot++; var s=EXAM.selfMark[i]; if(s!==undefined) descScore+=s; var tt=it.q.topic; topicStat[tt]=topicStat[tt]||{ok:0,tot:0}; topicStat[tt].tot++; if(s===1) topicStat[tt].ok++; if(s!==undefined && s<1) wrongTopics[tt]=(wrongTopics[tt]||0)+1; }
+  });
+  var total=mcqTot+descTot; var score=mcqOk+descScore; var pct=total? Math.round(100*score/total):0;
+  PROG.exams.push({date:new Date().toISOString().slice(0,10), score:score, total:total, topics:EXAM.topics, timeSec:usedSec, topicStat:topicStat, wrong:wrongTopics});
+  saveProgress();
+  var h='<div class="card"><h2>Result'+(auto?' (time up)':'')+'</h2><p><b>Score: '+score+' / '+total+' ('+pct+'%)</b></p><p>Objective (auto-marked): '+mcqOk+' / '+mcqTot+'. Descriptive (self-marked): '+descScore+' / '+descTot+'.</p><p>Time used: '+Math.floor(usedSec/60)+' min '+(usedSec%60)+' s.</p>';
+  h+='<table class="tbl"><tr><th>Topic</th><th>Correct / attempted</th></tr>'+Object.keys(topicStat).map(function(t){ return '<tr><td>'+esc(topicTitle(t))+'</td><td>'+topicStat[t].ok+' / '+topicStat[t].tot+'</td></tr>'; }).join('')+'</table></div>';
+  h+='<div class="card"><h3>Detailed review</h3>'+EXAM.items.map(function(it,i){
+    if(it.kind==='mcq'){ var ch=EXAM.ans[i]; var okx=ch===it.p.ans; return '<div class="card"><span class="pill '+(okx?'p-m23':'p-m5')+'">'+(okx?'Correct':(ch===undefined?'Not answered':'Incorrect'))+'</span><div class="qtext">\\['+mx(it.p.q)+'\\]</div><div class="answer">Correct option: \\('+it.p.opts[it.p.ans]+'\\)</div><p>'+esc('')+'</p><div>Explanation: \\('+it.p.exp+'\\)</div></div>'; }
+    return '<div class="card"><span class="pill p-v1">Descriptive</span><span class="badge">'+esc(it.q.id)+'</span><div class="qtext">'+mx(it.q.q)+'</div><div class="answer">Model answer: '+mx(it.q.ans.indexOf('\\(')>=0?it.q.ans:'\\('+it.q.ans+'\\)')+'</div><div class="steps">'+it.q.steps.map(renderStep).join('')+'</div></div>';
+  }).join('')+'</div>';
+  $('#exArea').innerHTML = h;
+  typeset($('#exArea')); window.scrollTo(0,0);
+}
+
+// ---------- whiteboard ----------
+var WB={objs:[],undo:[],redo:[],color:'#1d4ed8',width:3,mode:'pen',grid:true,cur:null};
+function pageWB(){
+  return '<h2>Smart whiteboard</h2><p class="badge">Draw with the pen, erase strokes, add text, save as SVG or print. Work out problems directly here.</p>'+
+  '<div class="card toolbar" id="wbBar">'+
+  ['#1d4ed8','#7c3aed','#f97316','#16a34a','#0f172a'].map(function(c){ return '<button class="btn" data-col="'+c+'" style="background:'+c+';width:30px;padding:8px">&nbsp;</button>'; }).join('')+
+  '<label>Thickness <input type="range" id="wbW" min="1" max="14" value="3" style="width:110px"></label>'+
+  '<button class="btn ghost" data-tool="pen">Pen</button><button class="btn ghost" data-tool="eraser">Eraser</button><button class="btn ghost" data-tool="text">Text</button>'+
+  '<button class="btn" id="wbUndo">Undo</button><button class="btn" id="wbRedo">Redo</button><button class="btn ghost" id="wbGrid">Toggle grid</button><button class="btn warn" id="wbClear">Clear board</button><button class="btn good" id="wbSave">Save SVG</button><button class="btn" id="wbPrint">Print</button>'+
+  '</div><svg id="wb" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg"></svg>';
+}
+function wbDraw(){
+  var g=(WB.grid? '<defs><pattern id="gp" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs><rect width="900" height="560" fill="url(#gp)"/>':'<rect width="900" height="560" fill="#fff"/>');
+  var body=WB.objs.map(function(o){
+    if(o.type==='path') return '<path d="'+o.d+'" fill="none" stroke="'+o.color+'" stroke-width="'+o.width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+    return '<text x="'+o.x+'" y="'+o.y+'" font-size="'+o.size+'" fill="'+o.color+'" font-family="Georgia,serif">'+esc(o.t)+'</text>';
+  }).join('');
+  var svg=$('#wb'); svg.innerHTML = g+body;
+}
+function wbPt(e){ var svg=$('#wb'); var r=svg.getBoundingClientRect(); return [ (e.clientX-r.left)*900/r.width, (e.clientY-r.top)*560/r.height ]; }
+function initWB(){
+  var svg=$('#wb'); if(!svg) return; wbDraw();
+  $$('[data-col]').forEach(function(b){ b.onclick=function(){ WB.color=b.getAttribute('data-col'); WB.mode='pen'; }; });
+  $$('[data-tool]').forEach(function(b){ b.onclick=function(){ WB.mode=b.getAttribute('data-tool'); toast('Tool: '+WB.mode); }; });
+  $('#wbW').oninput=function(){ WB.width=+this.value; };
+  $('#wbUndo').onclick=function(){ if(WB.undo.length){ WB.redo.push(WB.objs); WB.objs=WB.undo.pop(); wbDraw(); } };
+  $('#wbRedo').onclick=function(){ if(WB.redo.length){ WB.undo.push(WB.objs); WB.objs=WB.redo.pop(); wbDraw(); } };
+  $('#wbGrid').onclick=function(){ WB.grid=!WB.grid; wbDraw(); };
+  $('#wbClear').onclick=function(){ if(WB.objs.length&&confirm('Clear the whole board?')){ WB.undo.push(WB.objs); WB.redo=[]; WB.objs=[]; wbDraw(); } };
+  $('#wbSave').onclick=function(){ var blob=new Blob([svg.outerHTML],{type:'image/svg+xml'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='whiteboard.svg'; a.click(); };
+  $('#wbPrint').onclick=function(){ window.print(); };
+  svg.addEventListener('pointerdown',function(e){
+    var p=wbPt(e);
+    if(WB.mode==='text'){ var t=prompt('Text to insert (LaTeX is not rendered on the board):'); if(t){ WB.undo.push(WB.objs.slice()); WB.redo=[]; WB.objs.push({type:'text',x:p[0],y:p[1],t:t,color:WB.color,size:22}); wbDraw(); } return; }
+    if(WB.mode==='eraser'){ WB.undo.push(WB.objs.slice()); WB.redo=[]; WB.erasing=true; eraseAt(p); return; }
+    WB.undo.push(WB.objs.slice()); WB.redo=[];
+    WB.cur={type:'path',color:WB.color,width:WB.width,pts:[p]}; WB.objs.push(WB.cur); svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove',function(e){
+    var p=wbPt(e);
+    if(WB.erasing){ eraseAt(p); return; }
+    if(!WB.cur) return; WB.cur.pts.push(p);
+    WB.cur.d='M'+WB.cur.pts.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join('L'); wbDraw();
+  });
+  function up(){ WB.cur=null; WB.erasing=false; }
+  svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
+}
+function eraseAt(p){
+  var before=WB.objs.length;
+  WB.objs=WB.objs.filter(function(o){
+    if(o.type==='text') return !(Math.abs(o.x-p[0])<30 && Math.abs(o.y-p[1])<30);
+    return !o.pts.some(function(q){ return Math.hypot(q[0]-p[0],q[1]-p[1])<12; });
+  });
+  if(WB.objs.length!==before) wbDraw();
+}
+
+// ---------- report ----------
+function pageReport(){
+  return '<h2>Student performance report</h2>'+
+  '<div class="card row"><label>Name <input id="rName" value="'+esc(PROG.name||'')+'"></label><label>Class <input id="rCls" value="'+esc(PROG.cls||'Grade 11')+'"></label><label>Date <input type="date" id="rDate" value="'+new Date().toISOString().slice(0,10)+'"></label><button class="btn" id="rSave">Save name and class</button><button class="btn good" id="rPrint">Print / save as PDF</button><button class="btn ghost" id="rJson">Download JSON</button></div>'+
+  '<div id="rBody"></div>';
+}
+function reportBody(){
+  var topicsSeen={}; Object.keys(PROG.viewed).forEach(function(id){ var q=QB.filter(function(x){return x.id===id;})[0]; if(q) topicsSeen[q.topic]=1; });
+  Object.keys(PROG.quiz).forEach(function(t){ topicsSeen[t]=1; });
+  var ok=0,tot=0,wrong=0; Object.keys(PROG.quiz).forEach(function(t){ ok+=PROG.quiz[t].ok; tot+=PROG.quiz[t].tot; wrong+=PROG.quiz[t].wrong; });
+  var timeSec=0; PROG.exams.forEach(function(e){ timeSec+=e.timeSec; });
+  var strong=[], revise=[], mistakes=[];
+  Object.keys(PROG.quiz).forEach(function(t){ var s=PROG.quiz[t]; var pc=s.tot? s.ok/s.tot:0; if(s.tot>=3 && pc>=0.7) strong.push(topicTitle(t)); if(s.tot>=2 && pc<0.5) revise.push(topicTitle(t)); if(s.wrong>=2) mistakes.push(topicTitle(t)+' ('+s.wrong+' wrong)'); });
+  var bars=Object.keys(PROG.quiz).map(function(t,i){ var s=PROG.quiz[t]; var pc=s.tot?Math.round(100*s.ok/s.tot):0; return '<text x="0" y="'+(i*24+16)+'" font-size="12" fill="#475569">'+esc(topicTitle(t)).slice(0,34)+'</text><rect x="230" y="'+(i*24+4)+'" width="'+(pc*2.2)+'" height="14" rx="4" fill="'+(pc>=70?'#16a34a':(pc>=50?'#f97316':'#b91c1c'))+'"/><text x="'+(236+pc*2.2)+'" y="'+(i*24+16)+'" font-size="12" fill="#0f172a">'+pc+'%</text>'; }).join('');
+  var svgH=Math.max(40,Object.keys(PROG.quiz).length*24+10);
+  var h='<div class="card"><p><b>Name:</b> '+esc(PROG.name||'(enter above)')+' &nbsp; <b>Class:</b> '+esc(PROG.cls||'Grade 11')+' &nbsp; <b>Date:</b> <span id="rDateOut"></span></p>';
+  h+='<table class="tbl"><tr><th>Topics attempted</th><td>'+Object.keys(topicsSeen).length+' of '+MODULES.length+'</td></tr><tr><th>Questions opened (bank)</th><td>'+Object.keys(PROG.viewed).length+' of '+QB.length+'</td></tr><tr><th>Total answered (practice and exam MCQs)</th><td>'+tot+'</td></tr><tr><th>Correct</th><td>'+ok+'</td></tr><tr><th>Incorrect</th><td>'+wrong+'</td></tr><tr><th>Percentage (MCQs)</th><td>'+(tot?Math.round(100*ok/tot):0)+'%</td></tr><tr><th>Time spent in exams</th><td>'+Math.floor(timeSec/60)+' min</td></tr><tr><th>Exams taken</th><td>'+PROG.exams.length+'</td></tr></table>';
+  h+='<h3>Strong concepts</h3><p>'+(strong.join(', ')||'Not enough data yet (needs 3+ answers with 70% or more).')+'</p>';
+  h+='<h3>Concepts requiring revision</h3><p>'+(revise.join(', ')||'None flagged yet (needs 2+ answers, under 50%).')+'</p>';
+  h+='<h3>Frequently made mistakes</h3><p>'+(mistakes.join(', ')||'None recorded yet.')+'</p>';
+  h+='<h3>Suggested revision topics</h3><p>'+(revise.length? revise.join(', ')+'. Start with the module text and Step-by-step mode.':'Work through the topic modules and the question bank with Easy Learning Mode on.')+'</p>';
+  h+='<h3>Performance by topic</h3><svg viewBox="0 0 520 '+svgH+'" width="100%" style="max-width:620px">'+(bars||'<text x="0" y="16" font-size="12">No answers recorded yet.</text>')+'</svg></div>';
+  return h;
+}
+function bindReport(){
+  var d=$('#rDate'); if(d) $('#rDateOut').textContent=d.value;
+  $('#rSave').onclick=function(){ PROG.name=$('#rName').value; PROG.cls=$('#rCls').value; saveProgress(); toast('Saved'); render(); };
+  $('#rPrint').onclick=function(){ window.print(); };
+  $('#rJson').onclick=function(){ var blob=new Blob([JSON.stringify({name:PROG.name,cls:PROG.cls,quiz:PROG.quiz,exams:PROG.exams,viewed:Object.keys(PROG.viewed)},null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='performance.json'; a.click(); };
+}
+
+// ---------- router ----------
+function render(){
+  var hash=location.hash||'#/dashboard'; var main=$('#main'); var html=''; var page='';
+  var m=hash.match(/^#\/topic\/(.+)$/);
+  renderNav(m? hash : hash);
+  if(m){ html=pageTopic(m[1]); }
+  else if(hash==='#/bank') html=pageBank();
+  else if(hash==='#/practice') html=pagePractice();
+  else if(hash==='#/exam') html=pageExam();
+  else if(hash==='#/wb') html=pageWB();
+  else if(hash==='#/report') html=pageReport();
+  else if(hash==='#/about') html=pageAbout();
+  else html=pageDashboard();
+  main.innerHTML=html;
+  if(m) afterTopic(m[1]);
+  if(hash==='#/dashboard'||(!m && hash.indexOf('#/')!==0)){ updateProgressBar(); var et=$('#easyToggle'); if(et) et.onchange=function(){ PROG.easy=this.checked; saveProgress(); toast(PROG.easy?'Easy Learning Mode on':'Easy Learning Mode off'); }; }
+  if(hash==='#/dashboard') updateProgressBar();
+  if(hash==='#/bank'){ bankFilter(); $('#fVol').onchange=bankFilter; $('#fMarks').onchange=bankFilter; $('#fTopic').onchange=bankFilter; $('#fSearch').oninput=bankFilter; }
+  else if(hash==='#/practice'){ practiceFilter(); $('#pTopic').onchange=practiceFilter; $('#pLevel').onchange=practiceFilter; }
+  else if(hash==='#/exam'){ $('#exStart').onclick=startExam; }
+  else if(hash==='#/wb'){ initWB(); }
+  else if(hash==='#/report'){ $('#rBody').innerHTML=reportBody(); bindReport(); }
+  if(m || hash==='#/dashboard'){ }
+  if(PROG.easy){ $$('[data-role=hint]',main).forEach(function(x){ x.classList.remove('hidden'); }); }
+  if(main.querySelector('.qtext')||main.querySelector('.card')) typeset(main);
+  if(!m) window.scrollTo(0,0);
+  if(hash==='#/report'){ $('#rBody').innerHTML=reportBody(); }
+}
+function init(){
+  document.documentElement.setAttribute('data-theme', PROG.theme||'light');
+  document.addEventListener('click',function(e){ var g=e.target.closest('[data-go]'); if(g){ location.hash=g.getAttribute('data-go'); } });
+  $('#themeBtn').onclick=function(){ setTheme(PROG.theme==='dark'?'light':'dark'); };
+  $('#printBtn').onclick=function(){ window.print(); };
+  bindPageEvents();
+  window.addEventListener('hashchange',render);
+  render();
+}
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
